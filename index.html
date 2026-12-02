@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glassy Dashboard V58 | Digital Business</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS & THEME (Glassy Dashboard V58 - Warm Frosted Aesthetic)
+   ========================================================================== */
+:root {
+  --bg-base: #dfd7cb;
+  --bg-glow-1: #f5efe6;
+  --bg-glow-2: #cfc2b0;
+  --bg-glow-3: #e8dcc8;
+  --glass: rgba(255, 255, 255, 0.44);
+  --glass-strong: rgba(255, 255, 255, 0.68);
+  --glass-soft: rgba(255, 255, 255, 0.28);
+  --border: rgba(255, 255, 255, 0.62);
+  --border-subtle: rgba(28, 28, 30, 0.08);
+  --text: #1b1b1d;
+  --muted: #66635e;
+  --dark-card: #1d1d1f;
+  --dark-card-soft: #2a2a2d;
+  --dark-text: #f7f5f0;
+  --dark-muted: #9e9b95;
+  --gold: #eab938;
+  --gold-soft: rgba(234, 185, 56, 0.22);
+  --green: #229968;
+  --red: #d94b57;
+  --shadow: 0 20px 50px rgba(45, 38, 28, 0.09);
+  --input-bg: rgba(255, 255, 255, 0.72);
+}
+
+/* โหมดกลางคืน (Dark Glass V58) เมื่อกดปุ่มสลับธีม */
+body.dark-theme {
+  --bg-base: #161514;
+  --bg-glow-1: #2b2722;
+  --bg-glow-2: #1f1d1a;
+  --bg-glow-3: #332c22;
+  --glass: rgba(34, 33, 31, 0.66);
+  --glass-strong: rgba(44, 42, 40, 0.82);
+  --glass-soft: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text: #f5f2eb;
+  --muted: #a39e93;
+  --dark-card: #111112;
+  --dark-card-soft: #222225;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --input-bg: rgba(20, 20, 22, 0.75);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Prompt', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 18% 18%, var(--bg-glow-1) 0%, transparent 45%),
+    radial-gradient(circle at 82% 22%, var(--bg-glow-3) 0%, transparent 42%),
+    radial-gradient(circle at 55% 75%, var(--bg-glow-2) 0%, transparent 55%),
+    radial-gradient(circle at 15% 85%, #d6cbb9 0%, transparent 40%);
+  background-attachment: fixed;
+  transition: background 0.35s ease, color 0.3s ease;
+  overflow-x: hidden;
+  padding: 18px 22px 40px;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+/* กรอบคอนเทนเนอร์หลักแบบ Glass Window V58 */
+.shell {
+  max-width: 1420px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--border);
+  border-radius: 34px;
+  padding: 20px 24px 28px;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow: var(--shadow);
+}
+
+body.dark-theme .shell {
+  background: rgba(22, 22, 24, 0.45);
+}
+
+/* ==========================================================================
+   2. TOP PILL NAVIGATION BAR (เหมือนแถบเมนูด้านบนในภาพ V58)
+   ========================================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  padding: 7px 16px 7px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.brand-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--dark-card);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  padding: 5px;
+  border-radius: 999px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.nav-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-pills button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  opacity: 0.78;
+}
+
+.nav-pills button:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.nav-pills button.active {
+  background: var(--dark-card);
+  color: #ffffff;
+  opacity: 1;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--glass-strong);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 15px;
+}
+
+.circle-btn:hover {
+  transform: translateY(-1px);
+  background: var(--dark-card);
+  color: #fff;
+}
+
+.save-badge {
+  font-size: 11.5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--dark-card);
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+}
+
+.save-badge.show {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. WELCOME HERO & STRIPED PROGRESS BAR (ส่วนหัวเหมือนภาพ V58 เป๊ะ)
+   ========================================================================== */
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.hero-left h1 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+}
+
+.hero-left h1 span {
+  font-weight: 700;
+}
+
+.progress-strip-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.strip-pill {
+  height: 28px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.strip-dark {
+  background: var(--dark-card);
+  color: #fff;
+  min-width: 110px;
+}
+
+.strip-gold {
+  background: var(--gold);
+  color: #1b1b1d;
+  min-width: 115px;
+}
+
+.strip-hatched {
+  min-width: 185px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.55) 6px,
+    rgba(28, 28, 30, 0.08) 6px,
+    rgba(28, 28, 30, 0.08) 12px
+  );
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.hero-kpis {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.kpi-item {
+  text-align: right;
+}
+
+.kpi-num {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.kpi-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+}
+
+.kpi-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   4. BENTO GRID DASHBOARD (จัดเลย์เอาต์การ์ดให้เหมือนต้นแบบ V58)
+   ========================================================================== */
+.page {
+  display: none;
+  animation: fadeIn 0.28s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bento-top {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.85fr 1.05fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.g-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: 20px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.g-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.card-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.card-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.card-arrow:hover {
+  background: var(--dark-card);
+  color: #fff;
+}
+
+.big-metric {
+  font-size: 32px;
+  font-weight: 500;
+  margin: 4px 0 14px;
+  letter-spacing: -0.5px;
+}
+
+/* กราฟแท่งแนวตั้งแบบ V58 (การ์ดซ้าย) */
+.mini-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  height: 92px;
+  padding: 8px 6px 4px;
+  margin-top: auto;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+
+.bar-track {
+  width: 10px;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 999px;
+  background: var(--dark-card);
+  transition: height 0.4s ease;
+}
+
+.bar-col.gold .bar-fill {
+  background: var(--gold);
+}
+
+.bar-lbl {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.card-footer-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+
+.dark-badge {
+  background: var(--dark-card);
+  color: #fff;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* กราฟเส้นตั้งแบบ V58 (การ์ดกลางซ้าย) */
+.stick-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 105px;
+  padding: 10px 8px 0;
+  margin-top: auto;
+}
+
+.stick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stick-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dark-card);
+}
+
+.stick-item.gold .stick-dot {
+  background: var(--gold);
+}
+
+.stick-line {
+  width: 2.5px;
+  background: var(--dark-card);
+  border-radius: 2px;
+}
+
+.stick-item.gold .stick-line {
+  background: var(--gold);
+}
+
+/* วงแหวนความคืบหน้า Donut (การ์ดกลางขวา) */
+.donut-wrap {
+  display: grid;
+  place-items: center;
+  margin: auto 0;
+  padding: 8px 0;
+}
+
+.donut-ring {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) 0deg, var(--gold) var(--deg, 45deg), rgba(255,255,255,0.5) var(--deg, 45deg));
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.donut-inner {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--bg-glow-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+body.dark-theme .donut-inner {
+  background: #232220;
+}
+
+.donut-inner small {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* การ์ดดำเข้มด้านขวา (เหมือน Today's Deal Tasks ในภาพ V58) */
+.dark-panel {
+  background: var(--dark-card);
+  color: var(--dark-text);
+  border-radius: 26px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+}
+
+.dark-panel .card-title {
+  color: #fff;
+}
+
+.dark-panel .card-sub {
+  color: var(--dark-muted);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: var(--dark-card-soft);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.task-row:hover {
+  background: #35353a;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.task-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.task-info b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #f5f5f5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-info small {
+  font-size: 10.5px;
+  color: var(--dark-muted);
+}
+
+.task-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1b1b1d;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.task-check.pending {
+  background: rgba(255, 255, 255, 0.12);
+  color: #aaa;
+}
+
+/* ==========================================================================
+   5. BENTO BOTTOM: CURRICULUM UNITS GRID (บทที่ 1–6)
+   ========================================================================== */
+.bento-bottom-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 14px;
+}
+
+.search-pill {
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 9px 18px;
+  color: var(--text);
+  outline: none;
+  width: 320px;
+  max-width: 100%;
+  font-size: 13px;
+}
+
+.search-pill::placeholder {
+  color: var(--muted);
+}
+
+.units-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.unit-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.22s ease;
+}
+
+.unit-card:hover {
+  background: var(--glass-strong);
+  transform: translateY(-3px);
+}
+
+.unit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.unit-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text);
+}
+
+body.dark-theme .unit-tag {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.unit-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.unit-card p {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.unit-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pill-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--dark-card);
+  color: #fff;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pill-btn:hover {
+  background: var(--gold);
+  color: #1b1b1d;
+  border-color: var(--gold);
+}
+
+.pill-btn.light {
+  background: var(--glass-strong);
+  color: var(--text);
+}
+
+/* ==========================================================================
+   6. ARTICLE PAGES, SUMMARY 1-6, EXERCISES & QUIZ
+   ========================================================================== */
+.article-glass {
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 30px;
+  line-height: 1.9;
+}
+
+.article-glass h1 {
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.article-glass h2 {
+  font-size: 17.5px;
+  margin: 20px 0 8px;
+  color: var(--text);
+}
+
+.article-glass p, .article-glass ul {
+  color: var(--muted);
+}
+
+.article-glass ul {
+  padding-left: 22px;
+}
+
+.article-glass li {
+  margin: 7px 0;
+}
+
+.article-glass li b {
+  color: var(--text);
+}
+
+.highlight-note {
+  background: var(--gold-soft);
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 18px 0;
+  color: var(--text);
+}
+
+.summary-box {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 14px 0;
+}
+
+.summary-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.btn-v58 {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--dark-card);
+  color: #fff;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-v58:hover {
+  background: var(--gold);
+  color: #1b1b1d;
+}
+
+.btn-v58.secondary {
+  background: var(--glass);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.nav-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.quiz-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.quiz-tab {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quiz-tab.active {
+  background: var(--dark-card);
+  color: #fff;
+}
+
+.quiz-tab .sc-tag {
+  background: var(--gold);
+  color: #1b1b1d;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.q-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.q-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--glass-soft);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.choice:hover {
+  background: var(--glass-strong);
+}
+
+.choice.correct {
+  border-color: var(--green);
+  background: rgba(34, 153, 104, 0.16);
+}
+
+.choice.wrong {
+  border-color: var(--red);
+  background: rgba(217, 75, 87, 0.16);
+}
+
+.feedback {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  display: none;
+}
+
+.feedback.show { display: block; }
+.feedback.ok { background: rgba(34, 153, 104, 0.14); color: var(--green); }
+.feedback.bad { background: rgba(217, 75, 87, 0.14); color: var(--red); }
+
+.score-box {
+  display: none;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--dark-card);
+  color: #fff;
+  margin: 16px 0;
+}
+
+.score-box.show { display: block; }
+
+.ex-input, .ex-textarea {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  padding: 11px 14px;
+  margin-top: 8px;
+  outline: none;
+}
+
+.ex-textarea { min-height: 85px; resize: vertical; }
+
+.sample-box {
+  display: none;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  border-left: 3px solid var(--gold);
+  font-size: 13px;
+}
+
+.sample-box.show { display: block; }
+
+.empty-search {
+  display: none;
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   7. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .bento-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .units-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  body { padding: 10px; }
+  .shell { padding: 14px; border-radius: 24px; }
+  .bento-top, .units-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-kpis {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .kpi-item { text-align: left; }
+  .kpi-num { justify-content: flex-start; }
+  .article-glass { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+  <!-- ======================================================================
+       TOP PILL NAVIGATION BAR (Glassy Dashboard V58 Style)
+       ====================================================================== -->
+  <header class="topbar">
+    <div class="brand-pill" onclick="showPage('home')">
+      <span class="brand-dot">◈</span>
+      <span>DigitalBiz</span>
+    </div>
+
+    <nav class="nav-pills" id="topNav">
+      <button class="active" data-page="home">Dashboard</button>
+      <button data-page="unit1">บทที่ 1</button>
+      <button data-page="unit2">บทที่ 2</button>
+      <button data-page="unit3">บทที่ 3</button>
+      <button data-page="unit4">บทที่ 4</button>
+      <button data-page="unit5">บทที่ 5</button>
+      <button data-page="lesson61">บทที่ 6</button>
+      <button data-page="summaryAll">สรุป 1–6</button>
+      <button data-page="exercises">แบบฝึกหัด</button>
+      <button data-page="quiz">ข้อสอบ (60)</button>
+    </nav>
+
+    <div class="top-tools">
+      <span id="saveNote" class="save-badge">✓ บันทึกแล้ว</span>
+      <button class="circle-btn" onclick="focusSearch()" title="ค้นหาบทเรียน">⌕</button>
+      <button class="circle-btn" onclick="toggleTheme()" title="สลับโหมดสี">◐</button>
+      <button class="circle-btn" onclick="showPage('about')" title="ข้อมูลรายวิชา">ⓘ</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       WELCOME HERO & STRIPED PROGRESS BAR
+       ====================================================================== -->
+  <section class="hero-header">
+    <div class="hero-left">
+      <h1>Welcome in, <span>Digital Business</span></h1>
+      <div class="progress-strip-row">
+        <div class="strip-pill strip-dark">6 หน่วยการเรียนรู้</div>
+        <div class="strip-pill strip-gold" id="heroTestedPill">สอบแล้ว 0/6 บท</div>
+        <div class="strip-pill strip-hatched" id="heroPercentPill">ความสำเร็จรวม 0%</div>
+      </div>
+    </div>
+
+    <div class="hero-kpis">
+      <div class="kpi-item">
+        <div class="kpi-num"><span class="kpi-dot"></span>06</div>
+        <div class="kpi-label">หน่วยเรียนทั้งหมด</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num"><span class="kpi-dot"></span>60</div>
+        <div class="kpi-label">คลังข้อสอบท้ายหน่วย</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-num" id="heroScoreTotal">0/60</div>
+        <div class="kpi-label">คะแนนรวมของคุณ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE: HOME (BENTO GRID DASHBOARD V58)
+       ====================================================================== -->
+  <main id="home" class="page active">
+
+    <!-- แถวบน: Bento 4 การ์ด เหมือนภาพ V58 -->
+    <div class="bento-top">
+
+      <!-- การ์ดที่ 1: คะแนนสอบรายบท (Vertical Capsule Bars) -->
+      <div class="g-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">คะแนนสอบรายบท</div>
+            <div class="card-sub">คลิกแท่งกราฟเพื่อทำข้อสอบบทนั้น</div>
+          </div>
+          <button class="card-arrow" onclick="showPage('quiz')" title="ไปหน้าข้อสอบ">↗</button>
+        </div>
+        <div class="big-metric" id="cardAvgScore">0.0 <span style="font-size:14px;color:var(--muted);font-weight:400">/ 10 เฉลี่ย</span></div>
+
+        <div class="mini-bars" id="unitBarsContainer">
+          <!-- สร้างแท่งกราฟ 6 บทด้วย JS -->
+        </div>
+
+        <div class="card-footer-pill">
+          <span style="color:var(--muted)">สถานะการประเมิน</span>
+          <span class="dark-badge" id="cardPassedBadge">ผ่าน 0 จาก 6 บท</span>
+        </div>
+      </div>
+
+      <!-- การ์ดที่ 2: โครงสร้างหลักสูตร & แบบฝึกหัด (Stick Chart) -->
+      <div class="g-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">สาระการเรียนรู้หลักสูตร</div>
+            <div class="card-sub">เนื้อหา 6 หน่วย + ใบงาน 3 ชุด</div>
+          </div>
+          <button class="card-arrow" onclick="showPage('summaryAll')" title="ดูสรุปรวม">↗</button>
+        </div>
+        <div class="big-metric">28 <span style="font-size:14px;color:var(--muted);font-weight:400">หัวข้อย่อย</span></div>
+
+        <div class="stick-chart">
+          <div class="stick-item">
+            <div class="stick-dot"></div>
+            <div class="stick-line" style="height:48px"></div>
+            <span class="bar-lbl">1.1–1.6</span>
+          </div>
+          <div class="stick-item">
+            <div class="stick-dot"></div>
+            <div class="stick-line" style="height:62px"></div>
+            <span class="bar-lbl">2.1–2.6</span>
+          </div>
+          <div class="stick-item">
+            <div class="stick-dot"></div>
+            <div class="stick-line" style="height:42px"></div>
+            <span class="bar-lbl">3.1–3.3</span>
+          </div>
+          <div class="stick-item">
+            <div class="stick-dot"></div>
+            <div class="stick-line" style="height:56px"></div>
+            <span class="bar-lbl">4.1–4.5</span>
+          </div>
+          <div class="stick-item gold">
+            <div class="stick-dot"></div>
+            <div class="stick-line" style="height:74px"></div>
+            <span class="bar-lbl">5.1–5.4</span>
+          </div>
+          <div class="stick-item gold">
+            <div class="stick-dot"></div>
+            <div class="stick-line" style="height:82px"></div>
+            <span class="bar-lbl">6.1–6.4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- การ์ดที่ 3: วงแหวนความคืบหน้าข้อสอบรวม (Circular Donut) -->
+      <div class="g-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">ความคืบหน้ารวม</div>
+            <div class="card-sub">อัตราคะแนนรวม 6 บท</div>
+          </div>
+          <button class="card-arrow" onclick="showPage('quiz')">↗</button>
+        </div>
+
+        <div class="donut-wrap">
+          <div class="donut-ring" id="donutRing" style="--deg: 18deg;">
+            <div class="donut-inner">
+              <span id="donutText">0/60</span>
+              <small>คะแนนรวม</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer-pill" style="justify-content:center;gap:8px">
+          <button class="pill-btn light" onclick="showPage('summaryAll')">อ่านสรุป 1–6</button>
+          <button class="pill-btn" onclick="showPage('quiz')">ทำข้อสอบ</button>
+        </div>
+      </div>
+
+      <!-- การ์ดที่ 4: การ์ดสีดำเข้มด้านขวา (เหมือน Today's Deal Tasks ใน V58) -->
+      <div class="dark-panel">
+        <div class="card-head" style="margin-bottom:4px">
+          <div>
+            <div class="card-title">บทที่ 6 &amp; ทางลัดการเรียน</div>
+            <div class="card-sub">หัวข้อเจาะลึกและแบบฝึกหัด</div>
+          </div>
+          <span style="color:var(--gold);font-size:13px;font-weight:600">6/6</span>
+        </div>
+
+        <div class="task-list">
+          <div class="task-row" onclick="showPage('lesson61')">
+            <div class="task-left">
+              <div class="task-ico">📘</div>
+              <div class="task-info">
+                <b>6.1 ความหมายและความสำคัญ</b>
+                <small>การนำเสนอในงานธุรกิจดิจิทัล</small>
+              </div>
+            </div>
+            <div class="task-check">✓</div>
+          </div>
+
+          <div class="task-row" onclick="showPage('lesson62')">
+            <div class="task-left">
+              <div class="task-ico">📊</div>
+              <div class="task-info">
+                <b>6.2 ออกแบบเนื้อหาและกลยุทธ์</b>
+                <small>Target Audience &amp; Chart</small>
+              </div>
+            </div>
+            <div class="task-check">✓</div>
+          </div>
+
+          <div class="task-row" onclick="showPage('lesson63')">
+            <div class="task-left">
+              <div class="task-ico">🎨</div>
+              <div class="task-info">
+                <b>6.3 สื่อประชาสัมพันธ์สินค้า</b>
+                <small>การออกแบบสื่อดิจิทัล</small>
+              </div>
+            </div>
+            <div class="task-check">✓</div>
+          </div>
+
+          <div class="task-row" onclick="showPage('lesson64')">
+            <div class="task-left">
+              <div class="task-ico">🚀</div>
+              <div class="task-info">
+                <b>6.4 การนำเสนอแผนธุรกิจ</b>
+                <small>Pitch Deck &amp; SWOT Analysis</small>
+              </div>
+            </div>
+            <div class="task-check">✓</div>
+          </div>
+
+          <div class="task-row" onclick="showPage('exercises')">
+            <div class="task-left">
+              <div class="task-ico">✍️</div>
+              <div class="task-info">
+                <b>แบบฝึกหัด &amp; ใบงานบทที่ 6</b>
+                <small>3 ชุดกิจกรรมพร้อมเฉลย</small>
+              </div>
+            </div>
+            <div class="task-check pending">→</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- แถวล่าง: หน่วยการเรียนรู้ทั้งหมด บทที่ 1–6 -->
+    <div class="bento-bottom-head">
+      <div>
+        <h2 style="font-size:18px;font-weight:600">หน่วยการเรียนรู้ทั้งหมด (บทที่ 1–6)</h2>
+        <span style="font-size:12px;color:var(--muted)">เลือกเปิดอ่านเนื้อหาแต่ละบท หรือเข้าทำแบบทดสอบท้ายหน่วยได้ทันที</span>
+      </div>
+      <input id="search" class="search-pill"
+        placeholder="⌕  ค้นหาบทที่ 1–6, Story Board, SWOT..."
+        oninput="searchLessons(this.value)">
+    </div>
+
+    <div class="units-grid" id="lessonCards">
+      <div class="unit-card" data-search="บทที่ 1 ความรู้พื้นฐานเกี่ยวกับงานนำเสนอ 1.1 1.2 1.3 1.4 1.5 1.6" onclick="showPage('unit1')">
+        <div class="unit-top">
+          <span class="unit-tag">UNIT 01 · หัวข้อ 1.1–1.6</span>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3>บทที่ 1 ความรู้พื้นฐานเกี่ยวกับงานนำเสนอ</h3>
+        <p>ความหมาย ความสำคัญ ประเภท หลักการ คุณสมบัติผู้นำเสนอ การเตรียมงาน และจรรยาบรรณในยุคดิจิทัล</p>
+        <div class="unit-foot">
+          <span style="font-size:12px;color:var(--muted)" id="cardScore-unit1">คะแนนสอบ: -/10</span>
+          <button class="pill-btn" onclick="event.stopPropagation(); openUnitQuiz('unit1')">ทำข้อสอบบท 1</button>
+        </div>
+      </div>
+
+      <div class="unit-card" data-search="บทที่ 2 การวางแผนและออกแบบโครงร่างเรื่องราว story board 2.1 2.2 2.3 2.4 2.5 2.6" onclick="showPage('unit2')">
+        <div class="unit-top">
+          <span class="unit-tag">UNIT 02 · หัวข้อ 2.1–2.6</span>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3>บทที่ 2 การวางแผนและออกแบบ Story Board</h3>
+        <p>ความหมาย องค์ประกอบ หลักการออกแบบ เครื่องมือช่วยสร้าง และการประเมินปรับปรุงสตอรี่บอร์ด</p>
+        <div class="unit-foot">
+          <span style="font-size:12px;color:var(--muted)" id="cardScore-unit2">คะแนนสอบ: -/10</span>
+          <button class="pill-btn" onclick="event.stopPropagation(); openUnitQuiz('unit2')">ทำข้อสอบบท 2</button>
+        </div>
+      </div>
+
+      <div class="unit-card" data-search="บทที่ 3 การใช้งานโปรแกรมนำเสนอ 3.1 3.2 3.3 powerpoint ribbon theme" onclick="showPage('unit3')">
+        <div class="unit-top">
+          <span class="unit-tag">UNIT 03 · หัวข้อ 3.1–3.3</span>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3>บทที่ 3 การใช้งานโปรแกรมนำเสนอ</h3>
+        <p>ความรู้พื้นฐานเกี่ยวกับโปรแกรมนำเสนอ การจัดการสไลด์ และการจัดรูปแบบและการออกแบบสไลด์</p>
+        <div class="unit-foot">
+          <span style="font-size:12px;color:var(--muted)" id="cardScore-unit3">คะแนนสอบ: -/10</span>
+          <button class="pill-btn" onclick="event.stopPropagation(); openUnitQuiz('unit3')">ทำข้อสอบบท 3</button>
+        </div>
+      </div>
+
+      <div class="unit-card" data-search="บทที่ 4 การใช้ข้อความและวัตถุมัลติมีเดียในสไลด์ 4.1 4.2 4.3 4.4 4.5 font align" onclick="showPage('unit4')">
+        <div class="unit-top">
+          <span class="unit-tag">UNIT 04 · หัวข้อ 4.1–4.5</span>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3>บทที่ 4 การใช้ข้อความและมัลติมีเดียในสไลด์</h3>
+        <p>การใช้ข้อความ การแทรก/จัดการมัลติมีเดีย การจัดรูปแบบ และตรวจสอบสื่อก่อนนำเสนอ</p>
+        <div class="unit-foot">
+          <span style="font-size:12px;color:var(--muted)" id="cardScore-unit4">คะแนนสอบ: -/10</span>
+          <button class="pill-btn" onclick="event.stopPropagation(); openUnitQuiz('unit4')">ทำข้อสอบบท 4</button>
+        </div>
+      </div>
+
+      <div class="unit-card" data-search="บทที่ 5 การกำหนดการเคลื่อนไหวและการตั้งค่างานนำเสนอ 5.1 5.2 5.3 5.4 transition animation" onclick="showPage('unit5')">
+        <div class="unit-top">
+          <span class="unit-tag">UNIT 05 · หัวข้อ 5.1–5.4</span>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3>บทที่ 5 การเคลื่อนไหวและการตั้งค่างานนำเสนอ</h3>
+        <p>การเปลี่ยนสไลด์ (Transition) ประเภทเอฟเฟกต์การเคลื่อนไหว (Animation) ลำดับและการซ้อมนำเสนอ</p>
+        <div class="unit-foot">
+          <span style="font-size:12px;color:var(--muted)" id="cardScore-unit5">คะแนนสอบ: -/10</span>
+          <button class="pill-btn" onclick="event.stopPropagation(); openUnitQuiz('unit5')">ทำข้อสอบบท 5</button>
+        </div>
+      </div>
+
+      <div class="unit-card" data-search="บทที่ 6 การประยุกต์ใช้โปรแกรมนำเสนอในงานธุรกิจดิจิทัล 6.1 6.2 6.3 6.4 แผนธุรกิจ pitch deck swot" onclick="showPage('lesson61')">
+        <div class="unit-top">
+          <span class="unit-tag">UNIT 06 · หัวข้อ 6.1–6.4</span>
+          <span class="card-arrow">↗</span>
+        </div>
+        <h3>บทที่ 6 การประยุกต์ใช้ในงานธุรกิจดิจิทัล</h3>
+        <p>ความหมายและความสำคัญ การออกแบบเนื้อหาและกลยุทธ์ สื่อประชาสัมพันธ์ และการนำเสนอแผนธุรกิจ</p>
+        <div class="unit-foot">
+          <span style="font-size:12px;color:var(--muted)" id="cardScore-unit6">คะแนนสอบ: -/10</span>
+          <button class="pill-btn" onclick="event.stopPropagation(); openUnitQuiz('unit6')">ทำข้อสอบบท 6</button>
+        </div>
+      </div>
+
+      <div class="unit-card empty-search" id="emptySearch">
+        ไม่พบบทเรียนที่ค้นหา ลองค้นหาด้วยคำว่า "บทที่ 1" ถึง "บทที่ 6" หรือ "SWOT"
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       PAGE: SUMMARY ALL UNITS (บทที่ 1–6)
+       ====================================================================== -->
+  <section id="summaryAll" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">COMPLETE COURSE SUMMARY · CHAPTERS 01–06</span>
+      <h1>สรุปเนื้อหาสาระสำคัญ บทที่ 1–6</h1>
+      <p>รวมประเด็นสำคัญและแก่นความรู้ของทั้ง 6 หน่วยการเรียนรู้ เพื่อใช้ทบทวนก่อนทำแบบทดสอบท้ายหน่วย</p>
+
+      <div class="summary-box">
+        <div class="summary-box-head">
+          <h3>บทที่ 1 ความรู้พื้นฐานเกี่ยวกับงานนำเสนอ</h3>
+          <button class="pill-btn" onclick="openUnitQuiz('unit1')">ทำแบบทดสอบบทที่ 1 →</button>
+        </div>
+        <ul>
+          <li><b>ความหมายและเป้าหมาย:</b> การนำเสนอคือการสื่อสารข้อมูลและแนวคิดอย่างเป็นระบบ เพื่อให้ผู้ฟังเข้าใจ เกิดความเชื่อมั่น และคล้อยตาม</li>
+          <li><b>องค์ประกอบหลัก:</b> ผู้ส่งสาร สาร (เนื้อหา) ช่องทาง/สื่อ และผู้รับสาร โดยต้องกำหนดวัตถุประสงค์และวิเคราะห์ผู้ฟังเป็นขั้นตอนแรก</li>
+          <li><b>จรรยาบรรณในยุคดิจิทัล:</b> เคารพลิขสิทธิ์ อ้างอิงแหล่งที่มาของข้อมูลทุกครั้ง ไม่บิดเบือนข้อเท็จจริง และใช้เทคโนโลยีอย่างเหมาะสม</li>
+        </ul>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-box-head">
+          <h3>บทที่ 2 การวางแผนและออกแบบโครงร่างเรื่องราว (Story Board)</h3>
+          <button class="pill-btn" onclick="openUnitQuiz('unit2')">ทำแบบทดสอบบทที่ 2 →</button>
+        </div>
+        <ul>
+          <li><b>ความหมายและประโยชน์:</b> แผนภาพลำดับเรื่องราวก่อนผลิตสื่อจริง ช่วยลดข้อผิดพลาด จัดลำดับความคิดให้ต่อเนื่อง และทำให้ทีมงานเข้าใจตรงกัน</li>
+          <li><b>องค์ประกอบของ Story Board:</b> หัวข้อหลัก เนื้อหาย่อย ภาพประกอบที่สื่อความหมายตรงประเด็น และคำบรรยายของผู้นำเสนอ</li>
+          <li><b>การประยุกต์ใช้ในธุรกิจดิจิทัล:</b> เริ่มต้นจากการกำหนดวัตถุประสงค์ เรียงลำดับจากปัญหา (Problem) ทางออก (Solution) คุณค่าสินค้า จนถึงข้อเสนอทางธุรกิจ</li>
+        </ul>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-box-head">
+          <h3>บทที่ 3 การใช้งานโปรแกรมนำเสนอ</h3>
+          <button class="pill-btn" onclick="openUnitQuiz('unit3')">ทำแบบทดสอบบทที่ 3 →</button>
+        </div>
+        <ul>
+          <li><b>ส่วนประกอบโปรแกรม PowerPoint:</b> แถบเครื่องมือด้านบน (Ribbon) แถบแสดงลำดับสไลด์ด้านซ้าย (Slide Pane) และคำสั่งหลักอย่าง <code>File → New</code>, <code>Design → Slide Size</code></li>
+          <li><b>การจัดการและออกแบบสไลด์:</b> ใช้ธีม (Theme) เพื่อคุมชุดสี ฟอนต์ และพื้นหลังให้เป็นเอกภาพ และปรับพื้นหลังผ่าน <code>Design → Format Background</code></li>
+          <li><b>หลักการใช้สี:</b> ใช้สีที่ตัดกันชัดเจน (เช่น พื้นหลังอ่อนกับตัวอักษรสีเข้ม) และเลือกสีตามหลักจิตวิทยาให้สอดคล้องกับอารมณ์ของเนื้อหา</li>
+        </ul>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-box-head">
+          <h3>บทที่ 4 การใช้ข้อความและวัตถุมัลติมีเดียในสไลด์</h3>
+          <button class="pill-btn" onclick="openUnitQuiz('unit4')">ทำแบบทดสอบบทที่ 4 →</button>
+        </div>
+        <ul>
+          <li><b>ข้อความและฟอนต์:</b> ใช้ฟอนต์อ่านง่าย (เช่น TH Sarabun New, Arial) สรุปใจความสั้นกระชับด้วย Bullet Points ไม่พิมพ์ข้อความยาวเต็มสไลด์</li>
+          <li><b>การแทรกและจัดการมัลติมีเดีย:</b> แทรกวิดีโอจากเครื่องผ่าน <code>Insert → Video → This Device</code> จัดแนววัตถุด้วย <code>Align</code> และเว้นพื้นที่ว่าง (White Space) ให้สมดุล</li>
+          <li><b>การตรวจสอบและส่งออก:</b> เก็บไฟล์วิดีโอไว้ในโฟลเดอร์เดียวกับไฟล์งานนำเสนอเพื่อป้องกันวิดีโอไม่แสดงผล และส่งออกเป็นวิดีโอผ่าน <code>File → Export → Create a Video</code></li>
+        </ul>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-box-head">
+          <h3>บทที่ 5 การกำหนดการเคลื่อนไหวและการตั้งค่างานนำเสนอ</h3>
+          <button class="pill-btn" onclick="openUnitQuiz('unit5')">ทำแบบทดสอบบทที่ 5 →</button>
+        </div>
+        <ul>
+          <li><b>Animation vs Transition:</b> <b>Animation</b> คือการเคลื่อนไหวของวัตถุ <i>ภายในสไลด์</i> ส่วน <b>Transition</b> คือการเปลี่ยนฉาก <i>ระหว่างสไลด์</i></li>
+          <li><b>ประเภทเอฟเฟกต์ 4 กลุ่ม:</b> <b>Entrance</b> (ปรากฏเข้า), <b>Emphasis</b> (เน้นย้ำวัตถุที่มีอยู่แล้ว), <b>Exit</b> (หายออก) และ <b>Motion Path</b> (เคลื่อนที่ตามเส้นทาง)</li>
+          <li><b>การตั้งค่าและซ้อมนำเสนอ:</b> ใช้เอฟเฟกต์เฉพาะจุดสำคัญ ซ้อมจับเวลาผ่าน <code>Rehearse Timings</code> และเปิด <code>Use Timings</code> หากต้องการให้สไลด์เล่นอัตโนมัติ</li>
+        </ul>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-box-head">
+          <h3>บทที่ 6 การประยุกต์ใช้โปรแกรมนำเสนอในงานธุรกิจดิจิทัล</h3>
+          <button class="pill-btn" onclick="openUnitQuiz('unit6')">ทำแบบทดสอบบทที่ 6 →</button>
+        </div>
+        <ul>
+          <li><b>การวิเคราะห์ผู้ฟังและข้อมูล:</b> วิเคราะห์กลุ่มเป้าหมาย (Target Audience) เพื่อปรับเนื้อหาให้ตรงจุด และใช้กราฟแท่ง/กราฟเส้น (Chart) แสดงแนวโน้มยอดขาย</li>
+          <li><b>สื่อประชาสัมพันธ์:</b> ใช้ภาพ เสียง และวิดีโอที่สอดคล้องกับเนื้อหา ไม่รบกวนสายตา เพื่อนำเสนอจุดขายหลักอย่างชัดเจน</li>
+          <li><b>แผนธุรกิจ (Pitch Deck):</b> ครอบคลุมปัญหาและทางแก้ไข การวิเคราะห์ <b>SWOT</b> (จุดแข็ง จุดอ่อน โอกาส อุปสรรค) สไลด์ทีมงาน (ชื่อทีม สมาชิก บทบาท) และสรุปแนวทางพัฒนาอย่างกระชับ</li>
+        </ul>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('home')">← กลับหน้า Dashboard</button>
+        <button class="btn-v58" onclick="showPage('quiz')">ทำแบบทดสอบท้ายหน่วย (1–6) →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================================================================
+       PAGES: UNITS 1–5
+       ====================================================================== -->
+  <section id="unit1" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">UNIT 01 · หัวข้อ 1.1–1.6</span>
+      <h1>บทที่ 1 ความรู้พื้นฐานเกี่ยวกับงานนำเสนอ</h1>
+      <h2>หัวข้อสำคัญในหน่วยการเรียนรู้</h2>
+      <ul>
+        <li><b>1.1 ความหมายและความสำคัญของการนำเสนอ:</b> กระบวนการสื่อสารข้อมูล แนวคิด หรือข้อเสนอให้ผู้ฟังเข้าใจอย่างเป็นระบบและเกิดความคล้อยตาม</li>
+        <li><b>1.2 ประเภทของการนำเสนอ:</b> จำแนกตามวัตถุประสงค์ เช่น การนำเสนอเพื่อให้ข้อมูล การโน้มน้าวใจ การรายงานผล และการเสนอขาย</li>
+        <li><b>1.3 หลักการของการนำเสนอที่มีประสิทธิภาพ:</b> เนื้อหาชัดเจน กระชับ ตรงประเด็น ลำดับเรื่องราวเป็นระบบ และสอดคล้องกับกลุ่มผู้ฟัง</li>
+        <li><b>1.4 คุณสมบัติของผู้นำเสนอที่ดี:</b> มีความรอบรู้ในเนื้อหา บุคลิกภาพน่าเชื่อถือ ใช้น้ำเสียงชัดเจน สบตาผู้ฟัง และตอบคำถามได้อย่างมั่นใจ</li>
+        <li><b>1.5 การเตรียมงานนำเสนอ:</b> เริ่มจากการกำหนดวัตถุประสงค์ วิเคราะห์ผู้ฟัง รวบรวมข้อมูล ออกแบบสไลด์ และซักซ้อมก่อนนำเสนอจริง</li>
+        <li><b>1.6 จรรยาบรรณของการนำเสนอในยุคดิจิทัล:</b> การอ้างอิงแหล่งที่มาของข้อมูลทุกครั้ง เคารพลิขสิทธิ์ภาพและสื่อ ไม่บิดเบือนข้อเท็จจริง</li>
+      </ul>
+      <div class="highlight-note">
+        <b>สรุปบทที่ 1:</b> การนำเสนอที่ดีเริ่มต้นจากการกำหนดวัตถุประสงค์ที่ชัดเจน เข้าใจผู้ฟัง เตรียมเนื้อหาอย่างเป็นระบบ และยึดมั่นในจรรยาบรรณการอ้างอิงข้อมูล
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('home')">← Dashboard</button>
+        <button class="btn-v58 secondary" onclick="openUnitQuiz('unit1')">สอบท้ายบทที่ 1</button>
+        <button class="btn-v58" onclick="showPage('unit2')">บทที่ 2 →</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="unit2" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">UNIT 02 · หัวข้อ 2.1–2.6</span>
+      <h1>บทที่ 2 การวางแผนและออกแบบโครงร่างเรื่องราว (Story Board)</h1>
+      <h2>หัวข้อสำคัญในหน่วยการเรียนรู้</h2>
+      <ul>
+        <li><b>2.1 ความหมายและความสำคัญของ Story Board:</b> แผนภาพที่แสดงลำดับขั้นตอนของเรื่องราวก่อนลงมือสร้างสื่อจริง</li>
+        <li><b>2.2 องค์ประกอบของ Story Board:</b> หัวข้อหลัก เนื้อหาย่อย ภาพประกอบที่สื่อความหมายตรงกับเนื้อหา และคำบรรยายของผู้นำเสนอ</li>
+        <li><b>2.3 หลักการออกแบบสื่อประกอบการนำเสนอ:</b> คำนึงถึงความสอดคล้องของเนื้อหาและลำดับเรื่องราวเป็นสำคัญ ใช้สีและฟอนต์เป็นเอกภาพ</li>
+        <li><b>2.4 การเลือกเครื่องมือและโปรแกรมช่วยสร้าง Story Board:</b> การใช้กระดาษร่าง เทมเพลต หรือโปรแกรม Microsoft PowerPoint จัดวางโครงเรื่อง</li>
+        <li><b>2.5 การออกแบบสตอรี่บอร์ดสำหรับงานธุรกิจดิจิทัล:</b> เริ่มต้นจากการกำหนดวัตถุประสงค์ แล้วเรียงลำดับปัญหา ทางออก จุดเด่นสินค้า จนถึงข้อเสนอทางธุรกิจ</li>
+        <li><b>2.6 การประเมินและปรับปรุงสตอรี่บอร์ดก่อนใช้งานจริง:</b> ตรวจสอบความต่อเนื่องของเนื้อหา ป้องกันความสับสน และซักซ้อมให้ตรงเวลา</li>
+      </ul>
+      <div class="highlight-note">
+        <b>สรุปบทที่ 2:</b> การวาง Story Board ช่วยลดข้อผิดพลาดก่อนสร้างงานจริง ทำให้ทีมงานเข้าใจตรงกัน และช่วยให้สื่อสารข้อมูลธุรกิจได้อย่างเป็นระบบ
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('unit1')">← บทที่ 1</button>
+        <button class="btn-v58 secondary" onclick="openUnitQuiz('unit2')">สอบท้ายบทที่ 2</button>
+        <button class="btn-v58" onclick="showPage('unit3')">บทที่ 3 →</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="unit3" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">UNIT 03 · หัวข้อ 3.1–3.3</span>
+      <h1>บทที่ 3 การใช้งานโปรแกรมนำเสนอ</h1>
+      <h2>หัวข้อสำคัญในหน่วยการเรียนรู้</h2>
+      <ul>
+        <li><b>3.1 ความรู้พื้นฐานเกี่ยวกับโปรแกรมนำเสนอ:</b> รู้จักส่วนประกอบหน้าจอ PowerPoint เช่น แถบเครื่องมือด้านบน (Ribbon) แถบแสดงลำดับสไลด์ด้านซ้าย (Slide Pane) และการสร้างงานใหม่ด้วย <code>File → New</code></li>
+        <li><b>3.2 การจัดการสไลด์:</b> การเพิ่ม/ลบ/จัดลำดับสไลด์ และกำหนดขนาดสไลด์ด้วยคำสั่ง <code>Design → Slide Size</code></li>
+        <li><b>3.3 การจัดรูปแบบและการออกแบบสไลด์:</b> การใช้ธีม (Theme) เพื่อคุมชุดสี ฟอนต์ และพื้นหลังให้สอดคล้องกัน ปรับพื้นหลังผ่าน <code>Design → Format Background</code> และใช้สีตามหลักจิตวิทยา (เช่น พื้นอ่อนกับตัวอักษรเข้ม)</li>
+      </ul>
+      <div class="highlight-note">
+        <b>สรุปบทที่ 3:</b> การจัดการโครงสร้างสไลด์ การเลือกใช้ธีม และการคุมโทนสีที่ตัดกันอย่างเหมาะสมช่วยให้สไลด์อ่านง่ายและมีเอกลักษณ์
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('unit2')">← บทที่ 2</button>
+        <button class="btn-v58 secondary" onclick="openUnitQuiz('unit3')">สอบท้ายบทที่ 3</button>
+        <button class="btn-v58" onclick="showPage('unit4')">บทที่ 4 →</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="unit4" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">UNIT 04 · หัวข้อ 4.1–4.5</span>
+      <h1>บทที่ 4 การใช้ข้อความและวัตถุมัลติมีเดียในสไลด์</h1>
+      <h2>หัวข้อสำคัญในหน่วยการเรียนรู้</h2>
+      <ul>
+        <li><b>4.1 ความสำคัญของการใช้ข้อความและมัลติมีเดียในงานนำเสนอ:</b> ช่วยให้ผู้ฟังเข้าใจและจดจำเนื้อหาได้ง่ายขึ้น</li>
+        <li><b>4.2 การใช้ข้อความ (Text) บนสไลด์อย่างเหมาะสม:</b> เลือกฟอนต์อ่านง่าย (เช่น TH Sarabun New หรือ Arial) และสรุปข้อความสั้น ๆ ด้วย Bullet Points</li>
+        <li><b>4.3 การแทรกและจัดการวัตถุมัลติมีเดีย:</b> แทรกวิดีโอจากเครื่องด้วย <code>Insert → Video → This Device</code> ใช้เสียงบรรยายหรือดนตรีเบา ๆ เพื่อเพิ่มบรรยากาศ</li>
+        <li><b>4.4 การจัดรูปแบบและปรับแต่งวัตถุมัลติมีเดีย:</b> ใช้การจัดแนว (Align) และเว้นช่องว่างรอบวัตถุอย่างเหมาะสม ไม่ใส่ภาพตกแต่งมากเกินไป</li>
+        <li><b>4.5 การตรวจสอบและทดสอบสื่อมัลติมีเดียก่อนนำเสนอ:</b> ตรวจสอบว่าไฟล์วิดีโออยู่ในโฟลเดอร์เดียวกับ PowerPoint และสามารถส่งออกเป็นวิดีโอผ่าน <code>File → Export → Create a Video</code></li>
+      </ul>
+      <div class="highlight-note">
+        <b>สรุปบทที่ 4:</b> สไลด์มัลติมีเดียที่มีประสิทธิภาพต้องผสมผสานข้อความ ภาพ เสียง และวิดีโออย่างสมดุล พร้อมทดสอบไฟล์สื่อก่อนใช้งานจริง
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('unit3')">← บทที่ 3</button>
+        <button class="btn-v58 secondary" onclick="openUnitQuiz('unit4')">สอบท้ายบทที่ 4</button>
+        <button class="btn-v58" onclick="showPage('unit5')">บทที่ 5 →</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="unit5" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">UNIT 05 · หัวข้อ 5.1–5.4</span>
+      <h1>บทที่ 5 การกำหนดการเคลื่อนไหวและการตั้งค่างานนำเสนอ</h1>
+      <h2>หัวข้อสำคัญในหน่วยการเรียนรู้</h2>
+      <ul>
+        <li><b>5.1 ความหมายและประโยชน์ของการเคลื่อนไหวและการเปลี่ยนสไลด์:</b> <b>Animation</b> ทำให้ข้อความหรือวัตถุเคลื่อนไหวภายในสไลด์ ส่วน <b>Transition</b> ใช้เปลี่ยนฉากระหว่างสไลด์หนึ่งไปยังอีกสไลด์หนึ่ง</li>
+        <li><b>5.2 ประเภทของเอฟเฟกต์การเคลื่อนไหว:</b> <b>Entrance</b> (ปรากฏขึ้นในสไลด์), <b>Emphasis</b> (เน้นความสำคัญของวัตถุที่มีอยู่แล้ว), <b>Exit</b> (หายไปจากสไลด์) และ <b>Motion Path</b> (เคลื่อนที่ตามเส้นทาง เช่น ซ้ายไปขวา)</li>
+        <li><b>5.3 การกำหนดลำดับและการเคลื่อนไหวของสไลด์:</b> ใช้เอฟเฟกต์เฉพาะจุดสำคัญ เพื่อไม่ให้รบกวนสมาธิของผู้ฟัง</li>
+        <li><b>5.4 การตรวจสอบและทดสอบการนำเสนอ:</b> ซ้อมวัดเวลาการพูดและการเปลี่ยนสไลด์ด้วย <code>Rehearse Timings</code> และตั้งค่าเล่นอัตโนมัติด้วย <code>Use Timings</code></li>
+      </ul>
+      <div class="highlight-note">
+        <b>สรุปบทที่ 5:</b> เลือกใช้ Animation และ Transition อย่างพอดีเฉพาะจุดสำคัญ และซักซ้อมจับเวลาด้วย Rehearse Timings เพื่อการนำเสนอที่ราบรื่น
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('unit4')">← บทที่ 4</button>
+        <button class="btn-v58 secondary" onclick="openUnitQuiz('unit5')">สอบท้ายบทที่ 5</button>
+        <button class="btn-v58" onclick="showPage('lesson61')">บทที่ 6 →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================================================================
+       PAGES: CHAPTER 6 (6.1 - 6.4 & SUMMARY)
+       ====================================================================== -->
+  <section id="lesson61" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">LESSON 6.1 · บทที่ 6</span>
+      <h1>ความหมายและความสำคัญของการนำเสนอในงานธุรกิจดิจิทัล</h1>
+      <h2>1. ความหมายของการนำเสนอในงานธุรกิจดิจิทัล</h2>
+      <p>
+        การนำเสนอในงานธุรกิจดิจิทัล คือ กระบวนการถ่ายทอดข้อมูล แนวคิด ผลิตภัณฑ์ บริการ
+        หรือแผนการดำเนินธุรกิจให้กลุ่มเป้าหมายเข้าใจและเกิดความเชื่อมั่น โดยประยุกต์ใช้โปรแกรมนำเสนอ
+        ร่วมกับข้อความ ภาพ กราฟ เสียง และสื่อดิจิทัลอย่างมีประสิทธิภาพ
+      </p>
+      <h2>2. ความสำคัญของการนำเสนอทางธุรกิจ</h2>
+      <ul>
+        <li>ช่วยสื่อสารข้อมูลทางธุรกิจที่ซับซ้อนให้เข้าใจง่ายและรวดเร็ว</li>
+        <li>ช่วยสร้างความน่าสนใจและความโดดเด่นให้กับสินค้าและบริการ</li>
+        <li>ช่วยเสริมสร้างภาพลักษณ์และความน่าเชื่อถือในการติดต่อธุรกิจ</li>
+        <li>ช่วยสนับสนุนการตัดสินใจของลูกค้า คู่ค้า และนักลงทุน</li>
+      </ul>
+      <div class="highlight-note">
+        <b>สรุป 6.1:</b> หัวใจสำคัญของการนำเสนอในงานธุรกิจดิจิทัล คือ การสื่อสารคุณค่าของแนวคิด ผลิตภัณฑ์ หรือบริการให้ผู้ฟังเข้าใจและคล้อยตามอย่างมีประสิทธิภาพ
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('unit5')">← บทที่ 5</button>
+        <button class="btn-v58" onclick="showPage('lesson62')">บทถัดไป (6.2) →</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="lesson62" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">LESSON 6.2 · บทที่ 6</span>
+      <h1>การออกแบบเนื้อหาและกลยุทธ์การนำเสนอทางธุรกิจ</h1>
+      <h2>1. การวิเคราะห์กลุ่มเป้าหมาย (Target Audience)</h2>
+      <p>
+        การวิเคราะห์กลุ่มเป้าหมาย มีวัตถุประสงค์เพื่อทำความเข้าใจลักษณะ ความต้องการ
+        และระดับความรู้ของผู้ฟัง ทำให้สามารถกำหนดเนื้อหา ระดับความลึกของข้อมูล
+        และรูปแบบการนำเสนอได้ตรงกับผู้ฟังมากที่สุด
+      </p>
+      <h2>2. การออกแบบโครงสร้างสไลด์</h2>
+      <ul>
+        <li>กำหนดวัตถุประสงค์และประเด็นหลักของแต่ละสไลด์ให้ชัดเจน</li>
+        <li>จัดลำดับเนื้อหาจากภาพรวมไปสู่รายละเอียดอย่างเป็นเหตุเป็นผล</li>
+        <li>เลือกใช้กราฟ (Chart) เช่น กราฟแท่งหรือกราฟเส้น เพื่อแสดงแนวโน้มยอดขายหลายเดือน</li>
+        <li>ใช้ข้อความสั้น กระชับ และเลือกคู่สีกับขนาดตัวอักษรที่อ่านง่าย</li>
+      </ul>
+      <div class="highlight-note">
+        <b>สรุป 6.2:</b> การรู้จักผู้ฟังและจัดโครงสร้างเนื้อหาอย่างเป็นระบบช่วยให้สารที่ต้องการสื่อเข้าถึงผู้ฟังได้ตรงเป้าหมาย
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('lesson61')">← 6.1</button>
+        <button class="btn-v58" onclick="showPage('lesson63')">บทถัดไป (6.3) →</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="lesson63" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">LESSON 6.3 · บทที่ 6</span>
+      <h1>การสร้างสื่อประชาสัมพันธ์สินค้าและบริการด้วยโปรแกรมนำเสนอ</h1>
+      <h2>1. องค์ประกอบสำคัญของสื่อประชาสัมพันธ์</h2>
+      <ul>
+        <li>พาดหัวที่ดึงดูดความสนใจและระบุจุดขายหลัก (Key Selling Point)</li>
+        <li>ภาพประกอบสินค้าหรือบริการที่คมชัดและสอดคล้องกับเนื้อหา</li>
+        <li>ข้อมูลเปรียบเทียบ ตาราง หรือกราฟที่ช่วยยืนยันคุณภาพ</li>
+        <li>ช่องทางการติดต่อหรือคำกระตุ้นการตัดสินใจ (Call to Action)</li>
+      </ul>
+      <h2>2. หลักการใช้ภาพ เสียง และวิดีโออย่างเหมาะสม</h2>
+      <p>
+        การใช้ภาพ เสียง และวิดีโอในสไลด์ควรคำนึงถึงความสอดคล้องกับเนื้อหาและไม่รบกวนสายตาผู้ชม
+        หลีกเลี่ยงการใส่เอฟเฟกต์เคลื่อนไหวหรือเสียงประกอบมากเกินความจำเป็น
+      </p>
+      <div class="highlight-note">
+        <b>สรุป 6.3:</b> สื่อประชาสัมพันธ์ที่ดีต้องสื่อสารจุดเด่นของสินค้าได้ชัดเจน สวยงาม และไม่รกสายตา
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('lesson62')">← 6.2</button>
+        <button class="btn-v58" onclick="showPage('lesson64')">บทถัดไป (6.4) →</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="lesson64" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">LESSON 6.4 · บทที่ 6</span>
+      <h1>การนำเสนอแผนธุรกิจ (Business Plan Presentation)</h1>
+      <h2>1. โครงสร้างสไลด์แผนธุรกิจ (Pitch Deck)</h2>
+      <p>
+        Pitch Deck คือ ชุดสไลด์ขนาดกระชับที่ใช้ในการนำเสนอแผนธุรกิจ ประกอบด้วยสไลด์สำคัญ ได้แก่
+        หน้าปก ปัญหาและแนวทางแก้ไข (Problem &amp; Solution) สินค้า/บริการ กลุ่มเป้าหมายและการตลาด
+        โมเดลรายได้ ทีมงาน (Team Slide) และสรุปข้อเสนอแนะ
+      </p>
+      <h2>2. การวิเคราะห์สภาพแวดล้อมทางธุรกิจ (SWOT Analysis)</h2>
+      <ul>
+        <li><b>Strengths (จุดแข็ง):</b> ข้อได้เปรียบและจุดเด่นภายในของธุรกิจ</li>
+        <li><b>Weaknesses (จุดอ่อน):</b> ข้อจำกัดหรือจุดที่ต้องปรับปรุงภายในธุรกิจ</li>
+        <li><b>Opportunities (โอกาส):</b> ปัจจัยภายนอกที่เอื้อต่อการเติบโตของธุรกิจ</li>
+        <li><b>Threats (อุปสรรค):</b> ปัจจัยภายนอกหรือความเสี่ยงที่อาจกระทบธุรกิจ</li>
+      </ul>
+      <h2>3. องค์ประกอบสำคัญของสไลด์ทีมงานและการสรุปผล</h2>
+      <ul>
+        <li><b>สไลด์ทีมงาน (Team Slide):</b> ควรระบุชื่อทีม รายชื่อสมาชิก และบทบาทหน้าที่ความรับผิดชอบ</li>
+        <li><b>การนำเสนอแผนธุรกิจที่ดี:</b> มีข้อมูลครบถ้วน เข้าใจง่าย และมีภาพประกอบสื่อสารได้ดี</li>
+        <li><b>การสรุปผลและแนวทางพัฒนา:</b> ใช้ข้อความสั้น กระชับ พร้อมภาพสรุปและข้อเสนอแนะที่ชัดเจน</li>
+      </ul>
+      <div class="highlight-note">
+        <b>สรุป 6.4:</b> การนำเสนอแผนธุรกิจที่ดีช่วยให้ผู้ฟังและนักลงทุนมองเห็นโอกาส ความพร้อมของทีม และทิศทางการเติบโตอย่างชัดเจน
+      </div>
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('lesson63')">← 6.3</button>
+        <button class="btn-v58 secondary" onclick="showPage('summaryAll')">สรุปรวม 1–6</button>
+        <button class="btn-v58" onclick="showPage('exercises')">แบบฝึกหัด →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================================================================
+       PAGE: EXERCISES (บทที่ 6)
+       ====================================================================== -->
+  <section id="exercises" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">PRACTICE &amp; WORKSHEET · 3 SETS</span>
+      <h1>แบบฝึกหัดประจำบทที่ 6</h1>
+      <p>ทบทวนความเข้าใจจากบทเรียน 6.1–6.4 ผ่านแบบฝึกหัดทั้ง 3 ชุด (บันทึกคำตอบอัตโนมัติ)</p>
+
+      <h2>แบบฝึกหัดชุดที่ 1: เติมคำให้ตรงกับหัวข้อการเรียนรู้ (4 ข้อ)</h2>
+
+      <div class="q-card">
+        <div class="q-title">1. การเลือกใช้ข้อความสั้น ๆ จัดลำดับหัวข้อชัดเจน และปรับน้ำเสียงให้เหมาะกับผู้ฟัง อยู่ในขั้นตอนใด?</div>
+        <input id="fill1" class="ex-input" placeholder="พิมพ์คำตอบ เช่น 6.2 การออกแบบเนื้อหาและกลยุทธ์" oninput="saveInputs()">
+        <div style="margin-top:8px"><button class="btn-v58" onclick="checkFill('fill1','fb1',['6.2','ออกแบบเนื้อหา','กลยุทธ์'])">ตรวจคำตอบ</button></div>
+        <div id="fb1" class="feedback"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-title">2. การออกแบบโปสเตอร์หรือสไลด์โปรโมตสินค้าให้สะดุดตาและดึงดูดลูกค้า อยู่ในหัวข้อใด?</div>
+        <input id="fill2" class="ex-input" placeholder="พิมพ์คำตอบ เช่น 6.3 การสร้างสื่อประชาสัมพันธ์สินค้าและบริการ" oninput="saveInputs()">
+        <div style="margin-top:8px"><button class="btn-v58" onclick="checkFill('fill2','fb2',['6.3','สื่อประชาสัมพันธ์','ประชาสัมพันธ์'])">ตรวจคำตอบ</button></div>
+        <div id="fb2" class="feedback"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-title">3. การจัดลำดับเรื่องราวตั้งแต่ปัญหา โซลูชัน ตลาด ทีมงาน จนถึงสรุปผล เพื่อนำเสนอโครงการธุรกิจ อยู่ในหัวข้อใด?</div>
+        <input id="fill3" class="ex-input" placeholder="พิมพ์คำตอบ เช่น 6.4 การนำเสนอแผนธุรกิจ" oninput="saveInputs()">
+        <div style="margin-top:8px"><button class="btn-v58" onclick="checkFill('fill3','fb3',['6.4','แผนธุรกิจ','pitch deck'])">ตรวจคำตอบ</button></div>
+        <div id="fb3" class="feedback"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-title">4. การเข้าใจเหตุผลว่าทำไมต้องสื่อสารด้วยสไลด์ในโลกธุรกิจดิจิทัล อยู่ในหัวข้อใด?</div>
+        <input id="fill4" class="ex-input" placeholder="พิมพ์คำตอบ เช่น 6.1 ความหมายและความสำคัญของการนำเสนอ" oninput="saveInputs()">
+        <div style="margin-top:8px"><button class="btn-v58" onclick="checkFill('fill4','fb4',['6.1','ความหมาย','ความสำคัญ'])">ตรวจคำตอบ</button></div>
+        <div id="fb4" class="feedback"></div>
+      </div>
+
+      <h2>แบบฝึกหัดชุดที่ 2: ตอบคำถามวิเคราะห์ (2 ข้อ)</h2>
+
+      <div class="q-card">
+        <div class="q-title">1. หากต้องนำเสนอสินค้าใหม่ให้นักลงทุนกับลูกค้าทั่วไป มีจุดใดที่ควรปรับต่างกันบ้าง?</div>
+        <textarea id="open1" class="ex-textarea" placeholder="พิมพ์คำวิเคราะห์ของคุณ..." oninput="saveInputs()"></textarea>
+        <div style="margin-top:8px"><button class="btn-v58 secondary" onclick="toggleSample('sample1')">ดูแนวคำตอบ</button></div>
+        <div id="sample1" class="sample-box">
+          <b>แนวคำตอบ:</b> นักลงทุนให้ความสำคัญกับปัญหา โอกาสทางการตลาด โมเดลรายได้ และศักยภาพของทีม ส่วนลูกค้าทั่วไปเน้นประโยชน์ที่ได้รับ จุดเด่นของสินค้า วิธีใช้งาน และความคุ้มค่า
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-title">2. ทำไมไม่ควรใส่ข้อความยาวเต็มสไลด์และใช้เอฟเฟกต์ทุกจุด?</div>
+        <textarea id="open2" class="ex-textarea" placeholder="พิมพ์คำวิเคราะห์ของคุณ..." oninput="saveInputs()"></textarea>
+        <div style="margin-top:8px"><button class="btn-v58 secondary" onclick="toggleSample('sample2')">ดูแนวคำตอบ</button></div>
+        <div id="sample2" class="sample-box">
+          <b>แนวคำตอบ:</b> เพราะทำให้ผู้ฟังเสียสมาธิ อ่านตามไม่ทัน และจุดสำคัญของสไลด์ไม่เด่นชัด
+        </div>
+      </div>
+
+      <h2>แบบฝึกหัดชุดที่ 3: ใบงานปฏิบัติ (โครงร่าง 6 สไลด์)</h2>
+
+      <div class="q-card">
+        <div class="q-title">เลือกสินค้าหรือบริการดิจิทัล 1 อย่าง แล้วร่างข้อความหลักสำหรับ 6 สไลด์</div>
+        <textarea id="workshop" class="ex-textarea" style="min-height:130px" placeholder="สไลด์ 1 ปกและชื่อธุรกิจ: ...&#10;สไลด์ 2 ปัญหาและโอกาส: ...&#10;สไลด์ 3 สินค้า/บริการและจุดเด่น: ...&#10;สไลด์ 4 กลุ่มเป้าหมายและสื่อประชาสัมพันธ์: ...&#10;สไลด์ 5 SWOT / ทีมงาน: ...&#10;สไลด์ 6 สรุปและแนวทางพัฒนา: ..." oninput="saveInputs()"></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-v58 secondary" onclick="toggleSample('sample3')">ดูตัวอย่างโครงร่าง</button>
+          <button class="btn-v58 secondary" onclick="clearExercises()">ล้างคำตอบแบบฝึกหัด</button>
+        </div>
+        <div id="sample3" class="sample-box">
+          <b>ตัวอย่าง (แอปฯ จัดการตารางเรียนและงานกลุ่ม):</b><br>
+          1) ชื่อแอปฯ "PlanFlow" • 2) ปัญหางานกลุ่มล่าช้าและนัดหมายยาก • 3) แจ้งเตือนอัตโนมัติ + บอร์ดแบ่งงาน • 4) นักเรียน/นักศึกษา • 5) SWOT &amp; ทีมพัฒนา 3 คน • 6) สรุปจุดคุ้มค่าและแผนเปิดใช้งานจริง
+        </div>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('home')">← Dashboard</button>
+        <button class="btn-v58" onclick="openUnitQuiz('unit6')">ไปสอบท้ายหน่วยบทที่ 6 →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================================================================
+       PAGE: UNIT QUIZZES (ครบทั้ง 6 บท - 60 ข้อ)
+       ====================================================================== -->
+  <section id="quiz" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">UNIT QUIZZES · CHAPTERS 01–06 (60 QUESTIONS)</span>
+      <h1 id="quizHeaderTitle">แบบทดสอบท้ายหน่วย บทที่ 1</h1>
+      <p>เลือกหน่วยการเรียนรู้ที่ต้องการทดสอบด้านล่าง ตอบให้ครบ 10 ข้อ แล้วกด <b>"ตรวจคำตอบ"</b></p>
+
+      <div class="quiz-tabs" id="quizTabs"></div>
+
+      <div id="scoreBox" class="score-box"></div>
+      <div id="quizContainer"></div>
+
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-v58" onclick="gradeQuiz()">ตรวจคำตอบ</button>
+        <button class="btn-v58 secondary" onclick="resetQuiz()">ทำบทนี้ใหม่อีกครั้ง</button>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn-v58 secondary" onclick="showPage('summaryAll')">← สรุปเนื้อหาบทที่ 1–6</button>
+        <button class="btn-v58 secondary" onclick="showPage('home')">กลับหน้า Dashboard</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================================================================
+       PAGE: ABOUT
+       ====================================================================== -->
+  <section id="about" class="page">
+    <article class="article-glass">
+      <span class="unit-tag">GLASSY DASHBOARD V58 EDITION</span>
+      <h1>เกี่ยวกับสื่อการเรียนรู้ Digital Business</h1>
+      <p>ออกแบบด้วยสไตล์ Glassy Dashboard V58 (Warm Frosted Glassmorphism) ครอบคลุมเนื้อหาและสรุปบทเรียนที่ 1–6 แบบฝึกหัด 3 ชุด และแบบทดสอบท้ายหน่วยครบทั้ง 6 บท (60 ข้อ)</p>
+      <div class="nav-bottom">
+        <button class="btn-v58" onclick="showPage('home')">กลับหน้า Dashboard</button>
+      </div>
+    </article>
+  </section>
+
+</div>
+
+<script>
+/* ==========================================================================
+   1. คลังข้อสอบท้ายหน่วยครบทั้ง 6 บท (60 ข้อ พร้อมเฉลยและคำอธิบาย)
+   ========================================================================== */
+const ALL_QUIZ_DATA = {
+  unit1: {
+    shortLabel: "บทที่ 1",
+    title: "แบบทดสอบท้ายหน่วย บทที่ 1: ความรู้พื้นฐานเกี่ยวกับงานนำเสนอ",
+    questions: [
+      { q: "1. ข้อใด หมายถึงการนำเสนอ (Presentation) ได้ถูกต้องที่สุด", options: ["ก. การพูดหน้าชั้นเรียนโดยไม่เตรียมตัว", "ข. การใช้สื่อเทคโนโลยีเพื่อแสดงข้อมูลอย่างเป็นระบบ", "ค. การสื่อสารข้อมูลเพื่อให้ผู้ฟังเข้าใจและคล้อยตาม", "ง. การอ่านข้อมูลให้ผู้ฟังจดตาม"], ans: 2, exp: "การนำเสนอคือกระบวนการสื่อสารข้อมูล แนวคิด หรือเรื่องราวให้ผู้ฟังเข้าใจและเกิดความคล้อยตาม" },
+      { q: "2. ข้อใด ไม่ใช่ จุดมุ่งหมายของการนำเสนอ", options: ["ก. เพื่อให้ข้อมูล", "ข. เพื่อโน้มน้าวใจ", "ค. เพื่อสร้างความเข้าใจ", "ง. เพื่อทำให้เกิดความขัดแย้ง"], ans: 3, exp: "จุดมุ่งหมายของการนำเสนอคือการให้ข้อมูล สร้างความเข้าใจ และโน้มน้าวใจ ไม่ใช่การสร้างความขัดแย้ง" },
+      { q: "3. การนำเสนอในงานธุรกิจดิจิทัลควรมีลักษณะอย่างไร", options: ["ก. ใช้ข้อความเยอะและรายละเอียดมาก", "ข. ใช้เทคโนโลยีและสื่อดิจิทัลให้เหมาะกับกลุ่มเป้าหมาย", "ค. ใช้ภาพเท่านั้น ไม่ต้องมีคำพูด", "ง. ใช้สีฉูดฉาดเพื่อดึงดูดความสนใจเสมอ"], ans: 1, exp: "การนำเสนอในยุคดิจิทัลต้องเลือกใช้เทคโนโลยีและสื่อดิจิทัลให้เหมาะสมกับลักษณะของกลุ่มเป้าหมาย" },
+      { q: "4. องค์ประกอบใด ไม่ใช่ส่วนหนึ่งของการนำเสนอที่มีประสิทธิภาพ", options: ["ก. ผู้ส่งสาร", "ข. เนื้อหา", "ค. อุปกรณ์ไฟฟ้า", "ง. ผู้รับสาร"], ans: 2, exp: "องค์ประกอบหลักของการสื่อสาร/นำเสนอประกอบด้วย ผู้ส่งสาร สาร (เนื้อหา) ช่องทาง และผู้รับสาร" },
+      { q: "5. ข้อใดต่อไปนี้ เป็นคุณสมบัติของผู้นำเสนอที่ดี", options: ["ก. พูดเร็วเพื่อจบไว ๆ", "ข. หลีกเลี่ยงการสบตาผู้ฟัง", "ค. ไม่เตรียมเนื้อหามาล่วงหน้า", "ง. ใช้น้ำเสียงชัดเจนและมีความมั่นใจ"], ans: 3, exp: "ผู้นำเสนอที่ดีต้องเตรียมตัวมาพร้อม ใช้น้ำเสียงชัดเจน สบตาผู้ฟัง และมีบุคลิกภาพที่มั่นใจ" },
+      { q: "6. ข้อใดเป็น ขั้นตอนแรกของการเตรียมงานนำเสนอ", options: ["ก. การใช้โปรแกรม PowerPoint", "ข. การกำหนดวัตถุประสงค์ของการนำเสนอ", "ค. การจัดเรียงสไลด์", "ง. การซ้อมพูด"], ans: 1, exp: "ขั้นตอนแรกสุดของการเตรียมงานนำเสนอคือการกำหนดวัตถุประสงค์ให้ชัดเจนว่าต้องการสื่อสารอะไรกับใคร" },
+      { q: "7. การเลือกหัวข้อการนำเสนอที่ดีควรมีลักษณะอย่างไร", options: ["ก. เป็นเรื่องที่ผู้ฟังไม่สนใจ", "ข. กว้างและซับซ้อนมากที่สุด", "ค. แคบและเฉพาะเจาะจงในประเด็นเดียว", "ง. เป็นเรื่องที่พูดได้โดยไม่ต้องเตรียม"], ans: 2, exp: "หัวข้อที่ดีควรมีความชัดเจน เฉพาะเจาะจง ไม่กว้างจนเกินไป ทำให้สามารถเจาะลึกเนื้อหาได้ตรงประเด็น" },
+      { q: "8. ข้อใดต่อไปนี้ แสดงถึงการใช้เทคโนโลยีดิจิทัลเพื่อการนำเสนออย่างเหมาะสม", options: ["ก. ใช้ภาพจากอินเทอร์เน็ตโดยไม่อ้างอิง", "ข. ใช้สไลด์ช่วยในการอธิบายเนื้อหา", "ค. ใช้เสียงดังและเคาะโต๊ะเพื่อดึงความสนใจ", "ง. ใช้สื่อมัลติมีเดียมากเกินไปจนรบกวนเนื้อหา"], ans: 1, exp: "สื่อและสไลด์ดิจิทัลมีหน้าที่ช่วยเสริมความเข้าใจและอธิบายเนื้อหาให้ชัดเจนขึ้น" },
+      { q: "9. จรรยาบรรณของผู้นำเสนอในยุคดิจิทัลควรเป็นอย่างไร", options: ["ก. นำข้อมูลของผู้อื่นมาใช้โดยไม่ต้องขออนุญาต", "ข. อ้างอิงแหล่งที่มาของข้อมูลทุกครั้ง", "ค. คัดลอกเนื้อหาจากอินเทอร์เน็ตทั้งหมด", "ง. ใช้สื่อเท่าที่มีโดยไม่ตรวจสอบความถูกต้อง"], ans: 1, exp: "ผู้นำเสนอที่มีจรรยาบรรณต้องเคารพลิขสิทธิ์และให้เครดิตอ้างอิงแหล่งที่มาของข้อมูลเสมอ" },
+      { q: "10. การนำเสนอที่ดีควรให้ความสำคัญกับข้อใดมากที่สุด", options: ["ก. การใช้สไลด์สวยงามแต่เนื้อหาไม่ชัดเจน", "ข. เนื้อหาชัดเจน มีการเรียบเรียงอย่างเป็นระบบ", "ค. การพูดตลกเพื่อให้ผู้ฟังสนุกสนาน", "ง. ใช้เทคนิคเสียงและเอฟเฟกต์มากที่สุด"], ans: 1, exp: "หัวใจสำคัญของการนำเสนอคือเนื้อหาที่ถูกต้อง ชัดเจน และมีการจัดลำดับอย่างเป็นระบบ" }
+    ]
+  },
+  unit2: {
+    shortLabel: "บทที่ 2",
+    title: "แบบทดสอบท้ายหน่วย บทที่ 2: การวางแผนและออกแบบ Story Board",
+    questions: [
+      { q: "1. “Story Board” หมายถึงข้อใดต่อไปนี้", options: ["ก. โปรแกรมที่ใช้ในการสร้างงานนำเสนอ", "ข. แผนภาพที่แสดงลำดับขั้นตอนของเรื่องราวก่อนสร้างสื่อจริง", "ค. แบบฟอร์มการเขียนเนื้อหาในสไลด์", "ง. ตารางการจัดกิจกรรมในชั้นเรียน"], ans: 1, exp: "Story Board คือแผนผังหรือภาพร่างลำดับเหตุการณ์และเนื้อหาในแต่ละเฟรม/สไลด์ก่อนผลิตสื่อจริง" },
+      { q: "2. จุดประสงค์หลักของการสร้าง Story Board คือข้อใด", options: ["ก. เพื่อทำให้งานนำเสนอมีสีสันสวยงาม", "ข. เพื่อช่วยให้การนำเสนอเป็นไปตามลำดับและเข้าใจง่าย", "ค. เพื่อใช้แทนการนำเสนอจริง", "ง. เพื่อทดสอบความเร็วของคอมพิวเตอร์"], ans: 1, exp: "ช่วยวางโครงสร้างการเล่าเรื่องให้เรียงลำดับอย่างต่อเนื่องและสื่อสารได้เข้าใจง่าย" },
+      { q: "3. ข้อใดต่อไปนี้เป็น “องค์ประกอบของ Story Board” ที่ถูกต้อง", options: ["ก. ภาพประกอบ ลำดับเนื้อหา และเสียงเพลง", "ข. หัวข้อหลัก เนื้อหาย่อย ภาพประกอบ และคำบรรยาย", "ค. ตารางข้อมูล ลิงก์เชื่อมโยง และเอฟเฟกต์", "ง. วิดีโอ ตัวอักษร และเสียงบรรยาย"], ans: 1, exp: "องค์ประกอบหลักของสตอรี่บอร์ดสไลด์ประกอบด้วย หัวข้อหลัก เนื้อหาย่อย ภาพประกอบ และบทบรรยาย" },
+      { q: "4. ข้อใด ไม่ใช่ ประโยชน์ของการวางแผน Story Board", options: ["ก. ช่วยลดข้อผิดพลาดก่อนสร้างงานจริง", "ข. ช่วยให้ทีมงานเข้าใจเนื้อหาในทิศทางเดียวกัน", "ค. ช่วยให้ผู้นำเสนอพูดได้คล่องขึ้นโดยไม่ต้องเตรียมตัว", "ง. ช่วยจัดลำดับความคิดและข้อมูลได้อย่างเป็นระบบ"], ans: 2, exp: "แม้จะมี Story Board ที่ดี ผู้นำเสนอก็ยังจำเป็นต้องฝึกซ้อมและเตรียมตัวก่อนนำเสนอจริง" },
+      { q: "5. การออกแบบ Story Board ที่ดีควรคำนึงถึงสิ่งใดมากที่สุด", options: ["ก. ความซับซ้อนของภาพ", "ข. ความสวยงามของตัวอักษร", "ค. ความสอดคล้องของเนื้อหาและลำดับเรื่องราว", "ง. ความเร็วในการทำงานของโปรแกรม"], ans: 2, exp: "ความต่อเนื่องและความสอดคล้องกันของเนื้อหาในแต่ละลำดับคือหัวใจสำคัญของ Story Board" },
+      { q: "6. ข้อใดคือเครื่องมือที่สามารถใช้สร้าง Story Board ได้", options: ["ก. Microsoft Word", "ข. Microsoft PowerPoint", "ค. Adobe Reader", "ง. Excel Chart"], ans: 1, exp: "Microsoft PowerPoint สามารถใช้วางโครงร่างสไลด์และจัดลำดับภาพเป็น Story Board ได้สะดวก" },
+      { q: "7. ในการออกแบบ Story Board สำหรับการนำเสนอสินค้าออนไลน์ ควรเริ่มต้นจากสิ่งใด", options: ["ก. การเลือกภาพพื้นหลัง", "ข. การกำหนดวัตถุประสงค์ของการนำเสนอ", "ค. การใส่เอฟเฟกต์เคลื่อนไหว", "ง. การเลือกเพลงประกอบ"], ans: 1, exp: "ต้องกำหนดวัตถุประสงค์และกลุ่มเป้าหมายก่อน จึงจะออกแบบลำดับการนำเสนอสินค้าได้ตรงจุด" },
+      { q: "8. หลักการใช้ภาพใน Story Board ที่ถูกต้องคือข้อใด", options: ["ก. ใช้ภาพตกแต่งเยอะ ๆ เพื่อความสวยงาม", "ข. ใช้ภาพเคลื่อนไหวทุกรูปแบบ", "ค. ใช้ภาพที่สื่อความหมายและเกี่ยวข้องกับเนื้อหา", "ง. ใช้ภาพขนาดใหญ่เต็มหน้ากระดาษทุกภาพ"], ans: 2, exp: "ภาพประกอบต้องสัมพันธ์กับเนื้อหาและช่วยอธิบายสารให้ชัดเจนขึ้น" },
+      { q: "9. ข้อใดคือผลที่เกิดจากการวางแผน Story Board ไม่ดี", options: ["ก. งานนำเสนอมีโครงสร้างที่ชัดเจน", "ข. สื่อออกมาสวยงามและเข้าใจง่าย", "ค. เนื้อหาสับสนและขาดความต่อเนื่อง", "ง. การทำงานร่วมกันในทีมเป็นระบบ"], ans: 2, exp: "หากวางโครงร่างไม่ดี จะทำให้การเล่าเรื่องสะดุด สับสน และขาดความต่อเนื่อง" },
+      { q: "10. การใช้ Story Board ในงานธุรกิจดิจิทัลช่วยให้เกิดประโยชน์ในด้านใด", options: ["ก. การประหยัดค่าใช้จ่ายในการผลิตสื่อ", "ข. การสื่อสารข้อมูลกับลูกค้าได้อย่างมีประสิทธิภาพ", "ค. การสร้างกราฟิกที่สวยงามเท่านั้น", "ง. การลดขั้นตอนการตรวจสอบงาน"], ans: 1, exp: "ช่วยให้การสื่อสารคุณค่าสินค้าและข้อมูลธุรกิจไปยังกลุ่มลูกค้าเป้าหมายได้อย่างเป็นระบบและมีประสิทธิภาพ" }
+    ]
+  },
+  unit3: {
+    shortLabel: "บทที่ 3",
+    title: "แบบทดสอบท้ายหน่วย บทที่ 3: การใช้งานโปรแกรมนำเสนอ",
+    questions: [
+      { q: "1. โปรแกรม Microsoft PowerPoint จัดอยู่ในประเภทใดของซอฟต์แวร์", options: ["ก. โปรแกรมตารางคำนวณ", "ข. โปรแกรมประมวลผลคำ", "ค. โปรแกรมนำเสนอข้อมูล", "ง. โปรแกรมออกแบบกราฟิก"], ans: 2, exp: "Microsoft PowerPoint เป็นซอฟต์แวร์ประเภทโปรแกรมนำเสนอข้อมูล (Presentation Software)" },
+      { q: "2. ส่วนของหน้าจอ PowerPoint ที่ใช้แสดงลำดับสไลด์ทั้งหมดอยู่ด้านซ้ายเรียกว่าอะไร", options: ["ก. Notes Pane", "ข. Ribbon", "ค. Slide Pane", "ง. Status Bar"], ans: 2, exp: "แถบแสดงภาพย่อของสไลด์ทั้งหมดทางด้านซ้ายคือ Slide Pane (หรือ Slide Thumbnail Pane)" },
+      { q: "3. แถบเครื่องมือที่อยู่ด้านบนของหน้าจอซึ่งรวมเมนูคำสั่งต่าง ๆ เรียกว่าอะไร", options: ["ก. Menu Bar", "ข. Ribbon", "ค. Status Bar", "ง. Quick Access Toolbar"], ans: 1, exp: "Ribbon คือแถบเครื่องมือหลักด้านบนที่รวบรวมแท็บคำสั่งต่าง ๆ เช่น Home, Insert, Design" },
+      { q: "4. หากต้องการเริ่มงานนำเสนอใหม่ใน PowerPoint ควรเลือกคำสั่งใด", options: ["ก. File → Save", "ข. File → New", "ค. File → Open", "ง. File → Export"], ans: 1, exp: "คำสั่ง File → New ใช้สำหรับสร้างไฟล์งานนำเสนอชิ้นใหม่" },
+      { q: "5. คำสั่งใดใช้สำหรับกำหนดขนาดของสไลด์ให้เหมาะกับการแสดงผล", options: ["ก. Design → Slide Size", "ข. View → Slide Master", "ค. Insert → Slide Number", "ง. File → Page Setup"], ans: 0, exp: "การตั้งค่าอัตราส่วนสไลด์ (เช่น 16:9 หรือ 4:3) อยู่ที่แท็บ Design → Slide Size" },
+      { q: "6. หากต้องการเปลี่ยนสีพื้นหลังของสไลด์ ควรใช้เมนูใด", options: ["ก. Home → Font Color", "ข. Insert → Shape Fill", "ค. Design → Format Background", "ง. View → Slide Sorter"], ans: 2, exp: "Design → Format Background ใช้สำหรับปรับแต่งสี ลวดลาย หรือรูปภาพพื้นหลังของสไลด์" },
+      { q: "7. ธีม (Theme) ใน PowerPoint หมายถึงข้อใด", options: ["ก. รูปแบบของข้อความในสไลด์", "ข. ชุดของสี ฟอนต์ และพื้นหลังที่ออกแบบไว้ล่วงหน้า", "ค. รูปภาพที่ใช้เป็นพื้นหลังเท่านั้น", "ง. เสียงประกอบในสไลด์"], ans: 1, exp: "Theme คือชุดการออกแบบสำเร็จรูปที่คุมโทนสี แบบอักษร และเอฟเฟกต์ให้เป็นเอกภาพทั้งไฟล์" },
+      { q: "8. การใช้สีที่เหมาะสมในการออกแบบสไลด์ควรเป็นอย่างไร", options: ["ก. ใช้สีฉูดฉาดให้สะดุดตา", "ข. ใช้สีพื้นเข้มกับตัวอักษรเข้ม", "ค. ใช้สีพื้นอ่อนกับตัวอักษรเข้ม", "ง. ใช้สีหลากหลายมากที่สุด"], ans: 2, exp: "หลักการออกแบบที่อ่านง่ายคือการใช้สีที่มีความต่างกันชัดเจน (Contrast) เช่น พื้นหลังอ่อนกับตัวอักษรสีเข้ม" },
+      { q: "9. หลักจิตวิทยาการรับรู้ด้านสี หมายถึงอะไร", options: ["ก. การเลือกสีตามความชอบส่วนตัว", "ข. การเลือกสีที่สื่อความรู้สึกหรืออารมณ์ได้เหมาะสมกับเนื้อหา", "ค. การใช้สีพื้นหลังเดียวกันทุกสไลด์", "ง. การใส่สีให้แตกต่างกันมากที่สุด"], ans: 1, exp: "สีแต่ละโทนสื่ออารมณ์และความรู้สึกต่างกัน จึงควรเลือกให้สอดคล้องกับบุคลิกของเนื้อหาหรือแบรนด์" },
+      { q: "10. หากต้องการออกแบบสไลด์ให้น่าสนใจและมีเอกลักษณ์ ควรทำอย่างไร", options: ["ก. ใช้เอฟเฟกต์และแอนิเมชันมาก ๆ", "ข. ใช้ข้อความเยอะเพื่ออธิบายละเอียด", "ค. จัดองค์ประกอบให้สมดุล ใช้สี ฟอนต์ และภาพให้เหมาะสม", "ง. ใช้สีสดหลายสีในแต่ละสไลด์"], ans: 2, exp: "ความสมดุลของการจัดวางและการคุมโทนสี ฟอนต์ และภาพให้กลมกลืนจะทำให้สไลด์ดูเป็นมืออาชีพ" }
+    ]
+  },
+  unit4: {
+    shortLabel: "บทที่ 4",
+    title: "แบบทดสอบท้ายหน่วย บทที่ 4: การใช้ข้อความและวัตถุมัลติมีเดียในสไลด์",
+    questions: [
+      { q: "1. สื่อมัลติมีเดียมีบทบาทสำคัญในงานนำเสนอเพราะเหตุใด", options: ["ก. ช่วยให้สไลด์มีสีสันและตกแต่งสวยงาม", "ข. ช่วยให้ผู้ฟังเข้าใจและจดจำเนื้อหาได้ง่ายขึ้น", "ค. ทำให้นำเสนอได้เร็วขึ้นโดยไม่ต้องพูด", "ง. ใช้แทนข้อความทั้งหมดในสไลด์"], ans: 1, exp: "มัลติมีเดียช่วยถ่ายทอดเรื่องราวให้เห็นภาพชัดเจน ทำให้ผู้ฟังเข้าใจและจดจำเนื้อหาได้ดียิ่งขึ้น" },
+      { q: "2. การเลือกแบบอักษร (Font) ที่เหมาะสมควรเป็นลักษณะใด", options: ["ก. ฟอนต์แปลกตาและมีหลายแบบในสไลด์เดียว", "ข. ฟอนต์อ่านง่าย เช่น TH Sarabun New หรือ Arial", "ค. ฟอนต์ที่มีสีสดจัดและขนาดเล็ก", "ง. ฟอนต์ที่มีเงาและเส้นขอบหนาเกินไป"], ans: 1, exp: "ควรเลือกใช้ฟอนต์มาตรฐานที่สะอาดตา อ่านง่ายจากระยะไกล และไม่ใช้หลายฟอนต์ปะปนกันเกินไป" },
+      { q: "3. การจัดข้อความบนสไลด์ที่เหมาะสมควรเป็นอย่างไร", options: ["ก. พิมพ์ข้อความยาว ๆ เต็มสไลด์", "ข. ใช้ข้อความสั้น ๆ พร้อม Bullet Points", "ค. ใช้สีตัวอักษรหลากหลายเพื่อดึงดูดความสนใจ", "ง. แทรกภาพแทนข้อความทั้งหมด"], ans: 1, exp: "การสรุปเป็นหัวข้อย่อย (Bullet Points) สั้นกระชับช่วยให้ผู้ฟังกวาดสายตาอ่านและจับใจความได้ทันที" },
+      { q: "4. ข้อใด “ไม่ใช่” วิธีการใช้ภาพร่วมกับข้อความอย่างเหมาะสม", options: ["ก. ใช้ภาพประกอบที่สื่อความหมายตรงกับข้อความ", "ข. ใช้ภาพตกแต่งจำนวนมากในสไลด์เดียว", "ค. ใช้ภาพเพื่อเสริมความเข้าใจของเนื้อหา", "ง. ใช้ภาพที่มีความละเอียดและคมชัด"], ans: 1, exp: "การใส่ภาพมากเกินไปในสไลด์เดียวจะทำให้สไลด์รกสายตาและบดบังสาระสำคัญ" },
+      { q: "5. หากต้องการแทรกวิดีโอจากเครื่องคอมพิวเตอร์ ควรเลือกเมนูใด", options: ["ก. Insert → Picture", "ข. Insert → Audio → This Device", "ค. Insert → Video → This Device", "ง. Design → Format Background"], ans: 2, exp: "คำสั่ง Insert → Video → This Device ใช้สำหรับเลือกไฟล์วิดีโอที่บันทึกอยู่ในเครื่องคอมพิวเตอร์" },
+      { q: "6. ข้อใด “ถูกต้อง” เกี่ยวกับการใช้เสียงในงานนำเสนอ", options: ["ก. ควรเปิดเสียงดังเพื่อดึงความสนใจผู้ฟัง", "ข. ใช้เสียงบรรยายหรือดนตรีเบา ๆ เพื่อเพิ่มบรรยากาศ", "ค. ใส่เสียงเอฟเฟกต์ในทุกสไลด์เพื่อความต่อเนื่อง", "ง. เปิดเสียงทุกไฟล์พร้อมกันเพื่อให้เกิดความตื่นเต้น"], ans: 1, exp: "เสียงประกอบควรมีความดังที่พอเหมาะ ไม่กลบเสียงพูดของผู้นำเสนอ และช่วยสร้างบรรยากาศที่ดี" },
+      { q: "7. การจัดตำแหน่งวัตถุบนสไลด์ให้สมดุลตามหลักการออกแบบควรทำอย่างไร", options: ["ก. วางภาพและข้อความรวมกันตรงกลางเสมอ", "ข. ใช้การจัดแนว (Align) และเว้นช่องว่างรอบวัตถุอย่างเหมาะสม", "ค. ใช้ขนาดวัตถุเท่ากันทั้งหมดทุกสไลด์", "ง. ใส่วัตถุจำนวนมากเพื่อให้ดูเต็มสไลด์"], ans: 1, exp: "การใช้เครื่องมือ Align ร่วมกับพื้นที่ว่าง (White Space) ช่วยให้สไลด์ดูเป็นระเบียบและสมดุล" },
+      { q: "8. หากเปิดไฟล์งานนำเสนอแล้ว “วิดีโอไม่แสดงผล” ควรตรวจสอบสิ่งใดเป็นอันดับแรก", options: ["ก. ตรวจสอบความเร็วของอินเทอร์เน็ต", "ข. ตรวจสอบว่ามีโปรแกรม Excel ติดตั้งหรือไม่", "ค. ตรวจสอบว่าไฟล์วิดีโออยู่ในโฟลเดอร์เดียวกับ PowerPoint หรือไม่", "ง. ปิดเสียงของเครื่องคอมพิวเตอร์"], ans: 2, exp: "ไฟล์วิดีโอที่ลิงก์ไว้ต้องอยู่ในตำแหน่งโฟลเดอร์ที่ถูกต้อง (ควรเก็บไว้ในโฟลเดอร์เดียวกับไฟล์งานนำเสนอ)" },
+      { q: "9. การบันทึกงานนำเสนอให้อยู่ในรูปแบบวิดีโอควรใช้เมนูใด", options: ["ก. File → Export → Create a Video", "ข. Insert → Audio → Record Audio", "ค. Design → Slide Size → Custom Size", "ง. View → Slide Master"], ans: 0, exp: "คำสั่ง File → Export → Create a Video ใช้แปลงสไลด์นำเสนอเป็นไฟล์วิดีโอ (เช่น MP4)" },
+      { q: "10. ข้อใดแสดงถึงการออกแบบสไลด์มัลติมีเดียที่มีประสิทธิภาพ", options: ["ก. ใช้ข้อความยาว ๆ เพื่ออธิบายทุกประเด็น", "ข. ใช้สื่อมัลติมีเดียหลายประเภทพร้อมกันทุกสไลด์", "ค. ผสมผสานข้อความ ภาพ เสียง และวิดีโออย่างสมดุล", "ง. ใช้สีพื้นหลังฉูดฉาดเพื่อดึงความสนใจ"], ans: 2, exp: "สไลด์มัลติมีเดียที่ดีต้องผสมผสานสื่อแต่ละประเภทอย่างพอดีและส่งเสริมซึ่งกันและกัน" }
+    ]
+  },
+  unit5: {
+    shortLabel: "บทที่ 5",
+    title: "แบบทดสอบท้ายหน่วย บทที่ 5: การกำหนดการเคลื่อนไหวและการตั้งค่างานนำเสนอ",
+    questions: [
+      { q: "1. การเคลื่อนไหว (Animation) ใน PowerPoint มีหน้าที่อย่างไร", options: ["ก. ใช้ตกแต่งสไลด์ให้มีพื้นหลังสวยงาม", "ข. ทำให้ข้อความหรือวัตถุเคลื่อนไหวได้ภายในสไลด์", "ค. เปลี่ยนจากสไลด์หนึ่งไปยังอีกสไลด์หนึ่ง", "ง. ใช้กำหนดขนาดของตัวอักษร"], ans: 1, exp: "Animation คือการกำหนดเอฟเฟกต์การเคลื่อนไหวให้กับข้อความ รูปภาพ หรือวัตถุต่าง ๆ ที่อยู่ภายในสไลด์" },
+      { q: "2. ข้อใดหมายถึง “การเปลี่ยนสไลด์ (Transition)”", options: ["ก. การเพิ่มภาพเคลื่อนไหวให้ข้อความ", "ข. การเปลี่ยนฉากระหว่างสไลด์หนึ่งไปยังอีกสไลด์หนึ่ง", "ค. การสร้างตารางและกราฟในสไลด์", "ง. การจัดข้อความให้อยู่ตรงกลาง"], ans: 1, exp: "Transition คือรูปแบบเอฟเฟกต์การเปลี่ยนหน้าหรือเปลี่ยนฉากจากสไลด์หนึ่งไปยังสไลด์ถัดไป" },
+      { q: "3. ข้อใด แตกต่างระหว่าง Animation และ Transition ได้ถูกต้อง", options: ["ก. Animation ใช้ระหว่างสไลด์ / Transition ใช้ในสไลด์", "ข. Animation ใช้ในสไลด์ / Transition ใช้ระหว่างสไลด์", "ค. ทั้งคู่ใช้ระหว่างสไลด์เหมือนกัน", "ง. ทั้งคู่ไม่มีผลต่อการนำเสนอ"], ans: 1, exp: "Animation ใช้ควบคุมการเคลื่อนไหวของวัตถุภายในสไลด์ ส่วน Transition ใช้ควบคุมจังหวะการเปลี่ยนระหว่างสไลด์" },
+      { q: "4. ข้อใด ไม่ใช่ ประโยชน์ของการใช้ Animation และ Transition", options: ["ก. เพิ่มความน่าสนใจให้สไลด์", "ข. ทำให้ผู้ฟังจดจำเนื้อหาได้ดีขึ้น", "ค. ช่วยให้เข้าใจเนื้อหาซับซ้อนได้ง่ายขึ้น", "ง. ทำให้ไฟล์นำเสนอมีขนาดเล็กลง"], ans: 3, exp: "การใส่เอฟเฟกต์ช่วยดึงดูดสายตาและจัดลำดับการเล่าเรื่องให้เข้าใจง่ายขึ้น แต่ไม่ได้ช่วยลดขนาดไฟล์" },
+      { q: "5. เอฟเฟกต์ประเภท Entrance (การปรากฏ) ใช้เพื่ออะไร", options: ["ก. ทำให้วัตถุค่อย ๆ หายไปจากสไลด์", "ข. ทำให้วัตถุปรากฏขึ้นในสไลด์", "ค. ทำให้วัตถุเคลื่อนตามเส้นทาง", "ง. ทำให้สีของวัตถุเปลี่ยนไป"], ans: 1, exp: "Entrance เป็นกลุ่มเอฟเฟกต์สำหรับกำหนดรูปแบบการปรากฏตัวเข้ามาบนหน้าสไลด์ของวัตถุ" },
+      { q: "6. เอฟเฟกต์ใดใช้เพื่อ เน้นความสำคัญของวัตถุ ที่มีอยู่แล้วในสไลด์", options: ["ก. Entrance", "ข. Emphasis", "ค. Exit", "ง. Motion Path"], ans: 1, exp: "Emphasis เป็นเอฟเฟกต์เน้นย้ำ (เช่น ขยายขนาด หมุน หรือเปลี่ยนสี) กับวัตถุที่แสดงอยู่บนสไลด์แล้ว" },
+      { q: "7. หากต้องการให้ภาพเคลื่อนที่จากซ้ายไปขวา ควรใช้เอฟเฟกต์ใด", options: ["ก. Exit", "ข. Motion Path", "ค. Entrance", "ง. Emphasis"], ans: 1, exp: "Motion Path ช่วยกำหนดเส้นทางการเคลื่อนที่ของวัตถุบนสไลด์ เช่น จากซ้ายไปขวา หรือตามเส้นโค้ง" },
+      { q: "8. ข้อใดคือแนวทางการใช้ Animation และ Transition อย่างเหมาะสม", options: ["ก. ใส่เอฟเฟกต์ให้ทุกวัตถุในสไลด์", "ข. ใช้เอฟเฟกต์หลากหลายเพื่อความสนุก", "ค. ใช้เฉพาะจุดสำคัญ เพื่อไม่ให้รบกวนผู้ฟัง", "ง. ใช้เอฟเฟกต์แบบเร็วและเสียงดังเพื่อเรียกความสนใจ"], ans: 2, exp: "ควรเลือกใช้เอฟเฟกต์อย่างพอดีเฉพาะจุดที่ต้องการเน้นย้ำ เพื่อไม่ให้ดึงความสนใจไปจากเนื้อหาหลัก" },
+      { q: "9. การซ้อมนำเสนอ (Rehearse Timings) มีวัตถุประสงค์ใดต่อไปนี้", options: ["ก. ใช้จัดการสีพื้นหลังของสไลด์", "ข. ใช้วัดเวลาการพูดและการเปลี่ยนสไลด์", "ค. ใช้เพิ่มเสียงบรรยายในสไลด์", "ง. ใช้บันทึกไฟล์เป็นรูปแบบ PDF"], ans: 1, exp: "Rehearse Timings ใช้สำหรับฝึกซ้อมและบันทึกเวลาที่ใช้พูดในแต่ละสไลด์เพื่อให้คุมเวลาได้แม่นยำ" },
+      { q: "10. หากต้องการให้สไลด์เล่นอัตโนมัติโดยไม่ต้องคลิก ควรตั้งค่าใด", options: ["ก. Use Timings", "ข. Play Narrations", "ค. Hide Slide", "ง. Presenter View"], ans: 0, exp: "การเปิดใช้งาน Use Timings ในแท็บ Slide Show จะสั่งให้สไลด์เปลี่ยนหน้าอัตโนมัติตามเวลาที่ตั้งหรือซ้อมไว้" }
+    ]
+  },
+  unit6: {
+    shortLabel: "บทที่ 6",
+    title: "แบบทดสอบท้ายหน่วย บทที่ 6: การประยุกต์ใช้โปรแกรมนำเสนอในงานธุรกิจดิจิทัล",
+    questions: [
+      { q: "1. จุดประสงค์หลักของการนำเสนอในงานธุรกิจดิจิทัลคือข้อใด", options: ["ก. เพื่อแสดงความสามารถของผู้นำเสนอ", "ข. เพื่อสื่อสารแนวคิด ผลิตภัณฑ์ หรือบริการแก่ผู้ฟังอย่างมีประสิทธิภาพ", "ค. เพื่อตกแต่งสไลด์ให้น่าสนใจ", "ง. เพื่อแข่งขันกับผู้อื่นในตลาด"], ans: 1, exp: "หัวใจของการนำเสนอธุรกิจคือการสื่อสารคุณค่า แนวคิด หรือสินค้าให้ผู้ฟังเข้าใจและคล้อยตามอย่างมีประสิทธิภาพ" },
+      { q: "2. ข้อใด \"ไม่ใช่\" ประโยชน์ของการใช้โปรแกรมนำเสนอในงานธุรกิจ", options: ["ก. ทำให้ข้อมูลดูเข้าใจง่าย", "ข. เพิ่มความน่าสนใจด้วยมัลติมีเดีย", "ค. ลดขั้นตอนการเตรียมเนื้อหา", "ง. สร้างความน่าเชื่อถือในการสื่อสาร"], ans: 2, exp: "โปรแกรมนำเสนอช่วยจัดระเบียบและสื่อสารข้อมูล ไม่ได้ลดความจำเป็นในการเตรียมเนื้อหาหรือวางแผน" },
+      { q: "3. \"การวิเคราะห์กลุ่มเป้าหมาย (Target Audience)\" มีวัตถุประสงค์เพื่ออะไร", options: ["ก. เพื่อกำหนดเนื้อหาและรูปแบบการนำเสนอให้ตรงกับผู้ฟัง", "ข. เพื่อเลือกสีพื้นหลังที่สวยงาม", "ค. เพื่อกำหนดราคาสินค้า", "ง. เพื่อเพิ่มจำนวนสไลด์ให้มากขึ้น"], ans: 0, exp: "การรู้จักผู้ฟังช่วยให้เลือกภาษา ความลึกของข้อมูล และรูปแบบสื่อให้เหมาะสมกับความต้องการของผู้ฟัง" },
+      { q: "4. ข้อใดเป็นส่วนหนึ่งของโครงสร้างสไลด์แผนธุรกิจ (Pitch Deck)", options: ["ก. สไลด์บทกลอน", "ข. สไลด์ปัญหาและแนวทางแก้ไข", "ค. สไลด์เฉลยคำถาม", "ง. สไลด์แบบฝึกหัด"], ans: 1, exp: "Pitch Deck ที่ดีมักเริ่มจากการชี้ให้เห็นปัญหา (Problem) และเสนอทางออกหรือผลิตภัณฑ์ (Solution)" },
+      { q: "5. หากต้องการแสดงข้อมูลยอดขายของสินค้าหลายเดือน ควรใช้เครื่องมือใด", options: ["ก. SmartArt", "ข. Table", "ค. Chart (กราฟแท่งหรือกราฟเส้น)", "ง. Picture"], ans: 2, exp: "กราฟแท่งหรือกราฟเส้นช่วยให้เห็นแนวโน้มและการเปรียบเทียบข้อมูลตามช่วงเวลาได้ชัดเจนที่สุด" },
+      { q: "6. การใช้ภาพ เสียง และวิดีโอในสไลด์ควรคำนึงถึงสิ่งใดมากที่สุด", options: ["ก. ใช้เยอะ ๆ เพื่อให้น่าสนใจ", "ข. ใช้ให้ตรงกับเนื้อหาและไม่รบกวนสายตาผู้ชม", "ค. ใส่เสียงดังเพื่อดึงความสนใจ", "ง. ใช้ภาพเคลื่อนไหวทุกสไลด์"], ans: 1, exp: "องค์ประกอบภาพ เสียง และวิดีโอต้องสนับสนุนความเข้าใจ ไม่แย่งความสนใจหรือทำให้ลายตา" },
+      { q: "7. ข้อใดคือองค์ประกอบที่ควรมีในสไลด์ \"ทีมงาน (Team Slide)\"", options: ["ก. ชื่อทีมและรายชื่อสมาชิกพร้อมบทบาท", "ข. รายชื่อสินค้าที่จำหน่าย", "ค. รายละเอียดงบประมาณ", "ง. รูปกราฟยอดขาย"], ans: 0, exp: "สไลด์ทีมงานใช้อธิบายความพร้อมและบทบาทหน้าที่ของสมาชิกในทีมที่ขับเคลื่อนธุรกิจ" },
+      { q: "8. SWOT Analysis ใช้เพื่ออะไรในการนำเสนอแผนธุรกิจ", options: ["ก. ใช้ตกแต่งสไลด์ให้สวยงาม", "ข. ใช้เปรียบเทียบราคาสินค้ากับคู่แข่ง", "ค. ใช้วิเคราะห์จุดแข็ง จุดอ่อน โอกาส และอุปสรรคของธุรกิจ", "ง. ใช้แทนบทสรุปของโครงการ"], ans: 2, exp: "SWOT คือการประเมินปัจจัยภายใน (จุดแข็ง-จุดอ่อน) และปัจจัยภายนอก (โอกาส-อุปสรรค)" },
+      { q: "9. ข้อใดแสดงถึงการนำเสนอแผนธุรกิจที่ดี", options: ["ก. มีเนื้อหามากกว่า 30 สไลด์", "ข. ใช้ตัวอักษรเล็กแต่ใส่ข้อมูลละเอียด", "ค. มีข้อมูลครบ เข้าใจง่าย และมีภาพประกอบสื่อสารได้ดี", "ง. ใช้เอฟเฟกต์เคลื่อนไหวตลอดเวลา"], ans: 2, exp: "สไลด์ธุรกิจที่ดีควรกระชับ ชัดเจน อ่านง่าย และใช้ภาพช่วยสื่อความหมายให้ตรงประเด็น" },
+      { q: "10. ในการสรุปผลและเสนอแนวทางพัฒนาโครงการธุรกิจ ควรทำสิ่งใด", options: ["ก. เขียนข้อความยาว ๆ เพื่ออธิบายทุกประเด็น", "ข. ใช้ข้อความสั้น กระชับ พร้อมภาพสรุปและข้อเสนอแนะ", "ค. ใส่เฉพาะโลโก้ทีมเท่านั้น", "ง. แสดงเฉพาะยอดขายที่ผ่านมา"], ans: 1, exp: "ตอนสรุปและเสนอแนวทางต่อยอดควรกระชับ ชัดเจน และชี้ให้เห็นทิศทางพัฒนาต่อไป" }
+    ]
+  }
+};
+
+/* ==========================================================================
+   2. STATE & LOCALSTORAGE
+   ========================================================================== */
+const STORAGE_KEY = 'lumen_glassy_v58';
+let currentQuizUnit = 'unit1';
+let noteTimer = null;
+
+function flashSaved() {
+  const el = document.getElementById('saveNote');
+  if (!el) return;
+  el.classList.add('show');
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => el.classList.remove('show'), 1400);
+}
+
+function getSavedState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch (e) { return {}; }
+}
+
+function setSavedState(patch) {
+  const next = Object.assign({}, getSavedState(), patch);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    flashSaved();
+  } catch (e) {}
+}
+
+function saveInputs() {
+  setSavedState({
+    fill1: document.getElementById('fill1').value,
+    fill2: document.getElementById('fill2').value,
+    fill3: document.getElementById('fill3').value,
+    fill4: document.getElementById('fill4').value,
+    open1: document.getElementById('open1').value,
+    open2: document.getElementById('open2').value,
+    workshop: document.getElementById('workshop').value
+  });
+}
+
+function restoreInputs() {
+  const s = getSavedState();
+  ['fill1', 'fill2', 'fill3', 'fill4', 'open1', 'open2', 'workshop'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && typeof s[id] === 'string') el.value = s[id];
+  });
+  refreshDashboardVisuals();
+}
+
+function clearExercises() {
+  ['fill1', 'fill2', 'fill3', 'fill4', 'open1', 'open2', 'workshop'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  ['fb1', 'fb2', 'fb3', 'fb4'].forEach(id => {
+    const fb = document.getElementById(id);
+    if (fb) { fb.className = 'feedback'; fb.textContent = ''; }
+  });
+  saveInputs();
+}
+
+/* ==========================================================================
+   3. อัปเดตกราฟและตัวเลขบนหน้า GLASSY DASHBOARD V58
+   ========================================================================== */
+function refreshDashboardVisuals() {
+  const scores = getSavedState().unitScores || {};
+  const unitKeys = Object.keys(ALL_QUIZ_DATA);
+  let totalScore = 0;
+  let testedCount = 0;
+  let passedCount = 0;
+
+  unitKeys.forEach(uKey => {
+    const sc = scores[uKey];
+    const cardLabel = document.getElementById(`cardScore-${uKey}`);
+    if (typeof sc === 'number') {
+      totalScore += sc;
+      testedCount++;
+      if (sc >= 5) passedCount++;
+      if (cardLabel) cardLabel.textContent = `คะแนนสอบ: ${sc}/10`;
+    } else {
+      if (cardLabel) cardLabel.textContent = `คะแนนสอบ: -/10`;
+    }
+  });
+
+  const pct = Math.round((totalScore / 60) * 100);
+  const avg = testedCount > 0 ? (totalScore / testedCount).toFixed(1) : '0.0';
+
+  document.getElementById('heroScoreTotal').textContent = `${totalScore}/60`;
+  document.getElementById('heroTestedPill').textContent = `สอบแล้ว ${testedCount}/6 บท`;
+  document.getElementById('heroPercentPill').textContent = `ความสำเร็จรวม ${pct}%`;
+  document.getElementById('cardAvgScore').innerHTML = `${avg} <span style="font-size:14px;color:var(--muted);font-weight:400">/ 10 เฉลี่ย</span>`;
+  document.getElementById('cardPassedBadge').textContent = `ผ่าน ${passedCount} จาก 6 บท`;
+
+  // อัปเดตวงแหวน Donut
+  const deg = Math.max(12, Math.round((totalScore / 60) * 360));
+  document.getElementById('donutRing').style.setProperty('--deg', `${deg}deg`);
+  document.getElementById('donutText').textContent = `${totalScore}/60`;
+
+  // อัปเดตกราฟแท่ง 6 บท (การ์ดซ้าย)
+  const barsContainer = document.getElementById('unitBarsContainer');
+  if (barsContainer) {
+    barsContainer.innerHTML = unitKeys.map((uKey, i) => {
+      const sc = typeof scores[uKey] === 'number' ? scores[uKey] : 0;
+      const heightPct = sc > 0 ? Math.max(18, sc * 10) : 16;
+      const isGold = i >= 4;
+      return `
+        <div class="bar-col ${isGold ? 'gold' : ''}" onclick="openUnitQuiz('${uKey}')" title="คลิกเพื่อทำข้อสอบบทที่ ${i + 1}">
+          <div class="bar-track">
+            <div class="bar-fill" style="height:${heightPct}%"></div>
+          </div>
+          <span class="bar-lbl">บท ${i + 1}</span>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+/* ==========================================================================
+   4. ระบบแบบทดสอบท้ายหน่วย 6 บท (60 ข้อ)
+   ========================================================================== */
+function renderQuizTabs() {
+  const tabsEl = document.getElementById('quizTabs');
+  const scores = getSavedState().unitScores || {};
+  tabsEl.innerHTML = Object.keys(ALL_QUIZ_DATA).map(uKey => {
+    const unit = ALL_QUIZ_DATA[uKey];
+    const sc = typeof scores[uKey] === 'number' ? `${scores[uKey]}/10` : '-/10';
+    return `
+      <button class="quiz-tab ${uKey === currentQuizUnit ? 'active' : ''}" onclick="selectQuizUnit('${uKey}')">
+        <span>${unit.shortLabel}</span>
+        <span class="sc-tag">${sc}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectQuizUnit(uKey) {
+  if (!ALL_QUIZ_DATA[uKey]) return;
+  currentQuizUnit = uKey;
+  setSavedState({ activeQuizUnit: uKey });
+  document.getElementById('scoreBox').className = 'score-box';
+  document.getElementById('scoreBox').innerHTML = '';
+  renderQuizTabs();
+  renderQuiz();
+}
+
+function openUnitQuiz(uKey) {
+  selectQuizUnit(uKey);
+  showPage('quiz');
+}
+
+function renderQuiz() {
+  const unit = ALL_QUIZ_DATA[currentQuizUnit];
+  document.getElementById('quizHeaderTitle').textContent = unit.title;
+
+  const container = document.getElementById('quizContainer');
+  const allSavedAnswers = getSavedState().quizAnswersByUnit || {};
+  const savedAnswers = allSavedAnswers[currentQuizUnit] || {};
+
+  container.innerHTML = unit.questions.map((item, idx) => `
+    <div class="q-card">
+      <div class="q-title">${item.q}</div>
+      <div class="choices">
+        ${item.options.map((opt, oIdx) => `
+          <label class="choice" id="lbl-${idx}-${oIdx}">
+            <input type="radio" name="q${idx}" value="${oIdx}"
+              ${savedAnswers[idx] !== undefined && Number(savedAnswers[idx]) === oIdx ? 'checked' : ''}
+              onchange="saveQuizAnswer(${idx}, ${oIdx})">
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div class="feedback" id="qfb-${idx}"></div>
+    </div>
+  `).join('');
+}
+
+function saveQuizAnswer(qIdx, optIdx) {
+  const allAns = getSavedState().quizAnswersByUnit || {};
+  if (!allAns[currentQuizUnit]) allAns[currentQuizUnit] = {};
+  allAns[currentQuizUnit][qIdx] = optIdx;
+  setSavedState({ quizAnswersByUnit: allAns });
+}
+
+function gradeQuiz() {
+  const unit = ALL_QUIZ_DATA[currentQuizUnit];
+  let score = 0;
+  let unanswered = 0;
+
+  unit.questions.forEach((item, idx) => {
+    const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+    const fb = document.getElementById(`qfb-${idx}`);
+
+    for (let i = 0; i < item.options.length; i++) {
+      document.getElementById(`lbl-${idx}-${i}`).classList.remove('correct', 'wrong');
+    }
+    document.getElementById(`lbl-${idx}-${item.ans}`).classList.add('correct');
+
+    if (!selected) {
+      unanswered++;
+      fb.className = 'feedback show bad';
+      fb.innerHTML = `ยังไม่ได้เลือกคำตอบ • เฉลย: <b>${item.options[item.ans]}</b> — ${item.exp}`;
+      return;
+    }
+
+    const val = Number(selected.value);
+    if (val === item.ans) {
+      score++;
+      fb.className = 'feedback show ok';
+      fb.innerHTML = `ถูกต้อง! — ${item.exp}`;
+    } else {
+      document.getElementById(`lbl-${idx}-${val}`).classList.add('wrong');
+      fb.className = 'feedback show bad';
+      fb.innerHTML = `ยังไม่ถูกต้อง • เฉลย: <b>${item.options[item.ans]}</b> — ${item.exp}`;
+    }
+  });
+
+  const unitScores = getSavedState().unitScores || {};
+  unitScores[currentQuizUnit] = score;
+  setSavedState({ unitScores });
+  refreshDashboardVisuals();
+  renderQuizTabs();
+
+  const box = document.getElementById('scoreBox');
+  box.className = 'score-box show';
+  box.innerHTML = `
+    <h3 style="margin-bottom:4px;color:var(--gold)">ผลคะแนน ${unit.shortLabel}: ${score} / ${unit.questions.length} คะแนน</h3>
+    <p style="margin:0;font-size:13.5px;color:#e5e2dc">
+      ${score >= 8 ? 'ยอดเยี่ยมมาก! เข้าใจเนื้อหาหน่วยนี้อย่างชัดเจน' : score >= 5 ? 'ทำได้ดี ลองทบทวนข้อที่ผิดเพิ่มเติมนะครับ' : 'ลองกลับไปอ่านสรุปบทเรียนแล้วทดสอบใหม่อีกครั้งนะครับ'}
+      ${unanswered > 0 ? ` (ยังไม่ได้เลือก ${unanswered} ข้อ)` : ''}
+    </p>
+  `;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function resetQuiz() {
+  const allAns = getSavedState().quizAnswersByUnit || {};
+  delete allAns[currentQuizUnit];
+  const unitScores = getSavedState().unitScores || {};
+  delete unitScores[currentQuizUnit];
+  setSavedState({ quizAnswersByUnit: allAns, unitScores });
+  refreshDashboardVisuals();
+  document.getElementById('scoreBox').className = 'score-box';
+  document.getElementById('scoreBox').innerHTML = '';
+  renderQuizTabs();
+  renderQuiz();
+}
+
+/* ==========================================================================
+   5. NAVIGATION & HELPERS
+   ========================================================================== */
+function checkFill(inputId, fbId, keywords) {
+  const val = document.getElementById(inputId).value.trim().toLowerCase();
+  const fb = document.getElementById(fbId);
+  if (!val) {
+    fb.className = 'feedback show bad';
+    fb.textContent = 'กรุณาพิมพ์คำตอบก่อนตรวจครับ';
+    return;
+  }
+  const matched = keywords.some(k => val.includes(k.toLowerCase()));
+  if (matched) {
+    fb.className = 'feedback show ok';
+    fb.textContent = 'ถูกต้อง! ตรงกับหัวข้อการเรียนรู้ของบทที่ 6';
+  } else {
+    fb.className = 'feedback show bad';
+    fb.textContent = `ยังไม่ตรง ลองตรวจสอบคำสำคัญ: ${keywords.join(' / ')}`;
+  }
+}
+
+function toggleSample(id) {
+  document.getElementById(id).classList.toggle('show');
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+
+  const navId = (id === 'lesson62' || id === 'lesson63' || id === 'lesson64') ? 'lesson61' : id;
+  document.querySelectorAll('#topNav button[data-page]').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === navId);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+}
+
+document.querySelectorAll('#topNav button[data-page]').forEach(btn => {
+  btn.addEventListener('click', () => showPage(btn.dataset.page));
+});
+
+function focusSearch() {
+  showPage('home');
+  setTimeout(() => {
+    const s = document.getElementById('search');
+    if (s) s.focus();
+  }, 100);
+}
+
+function searchLessons(value) {
+  const q = value.trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('.unit-card:not(.empty-search)').forEach(card => {
+    const match = card.dataset.search.toLowerCase().includes(q) || card.innerText.toLowerCase().includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) visibleCount++;
+  });
+  document.getElementById('emptySearch').style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark-theme');
+  setSavedState({ darkTheme: document.body.classList.contains('dark-theme') });
+}
+
+function initApp() {
+  const saved = getSavedState();
+  if (saved.darkTheme) document.body.classList.add('dark-theme');
+  if (saved.activeQuizUnit && ALL_QUIZ_DATA[saved.activeQuizUnit]) currentQuizUnit = saved.activeQuizUnit;
+
+  restoreInputs();
+  renderQuizTabs();
+  renderQuiz();
+
+  const hashId = location.hash.replace('#', '');
+  if (hashId && document.getElementById(hashId)) showPage(hashId);
+}
+
+window.addEventListener('load', initApp);
+window.addEventListener('hashchange', () => {
+  const id = location.hash.replace('#', '');
+  if (id && document.getElementById(id)) showPage(id);
+});
+</script>
+
+</body>
+</html>
